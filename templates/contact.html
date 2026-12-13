@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Report Problem — InstaFastSave</title>
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="{{ canonical_url }}" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/static/favicon-96x96.png" />
+  <meta name="theme-color" content="#05070e" />
+  <style>
+    :root {
+      --bg: #05070e;
+      --surface: rgba(15, 20, 36, 0.85);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --grad: linear-gradient(135deg, #6366f1 0%, #ec4899 52%, #f97316 100%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh;
+    }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(16px); background: rgba(5, 7, 14, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 960px; margin: 0 auto; padding: 12px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; }
+    .brand-name { font-size: 1.2rem; font-weight: 900; color: #fff; }
+    .brand-name span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .back-btn {
+      text-decoration: none; color: #fff; font-size: 0.85rem; font-weight: 700;
+      padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+    }
+    main { max-width: 680px; margin: 34px auto; padding: 0 16px 60px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 28px 22px;
+    }
+    h1 { font-size: clamp(1.5rem, 4vw, 2.1rem); font-weight: 900; margin-bottom: 8px; }
+    .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 22px; }
+    label { display: block; font-size: 0.85rem; font-weight: 700; margin: 14px 0 6px; color: #e2e8f0; }
+    input, select, textarea {
+      width: 100%; background: #060811; border: 1.5px solid rgba(255,255,255,0.14);
+      border-radius: 12px; padding: 11px 13px; color: #fff; font-size: 0.94rem; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: #ec4899; }
+    textarea { min-height: 110px; resize: vertical; }
+    .submit-btn {
+      margin-top: 18px; width: 100%; background: var(--grad); color: #fff;
+      border: none; border-radius: 13px; padding: 13px; font-size: 0.98rem;
+      font-weight: 800; cursor: pointer;
+    }
+    .email-note {
+      margin-top: 18px; text-align: center; font-size: 0.84rem; color: var(--muted);
+    }
+    .email-note strong { color: #fff; }
+    footer {
+      border-top: 1px solid var(--border); padding: 24px 16px;
+      text-align: center; color: var(--muted); font-size: 0.82rem;
+    }
+    footer a { color: #cbd5e1; text-decoration: none; margin: 0 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="/" class="brand">
+        <img src="/static/favicon-96x96.png" alt="InstaFastSave" />
+        <span class="brand-name">Insta<span>FastSave</span></span>
+      </a>
+      <a href="/" class="back-btn">← Back to Downloader</a>
+    </div>
+  </header>
+  <main>
+    <div class="card">
+      <h1>Contact &amp; Report a Problem</h1>
+      <p class="sub">Facing an issue downloading a Reel, Story, or Audio? Send us a quick report and we'll fix it fast.</p>
+      <form id="contactForm">
+        <label for="issueType">Issue Type</label>
+        <select id="issueType">
+          <option value="Download Not Working">Download Not Working</option>
+          <option value="Broken Link / Error">Broken Link / Error</option>
+          <option value="Feature Request">Feature Request</option>
+          <option value="DMCA / Copyright">DMCA / Copyright</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label for="igLink">Instagram Link (Optional)</label>
+        <input type="text" id="igLink" placeholder="https://www.instagram.com/reel/..." />
+
+        <label for="message">Message / Details</label>
+        <textarea id="message" placeholder="Describe your problem or feedback..." required></textarea>
+
+        <button type="submit" class="submit-btn">Send Report via Email ✉</button>
+      </form>
+      <p class="email-note">Direct Support Email: <strong>amitsingh87417@gmail.com</strong></p>
+    </div>
+  </main>
+  <footer>
+    <p><strong>InstaFastSave</strong> &copy; 2027</p>
+    <p style="margin-top:8px;">
+      <a href="/">Home</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+      <a href="/disclaimer">DMCA &amp; Disclaimer</a>
+    </p>
+  </footer>
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const type = document.getElementById("issueType").value;
+      const link = document.getElementById("igLink").value.trim();
+      const msg = document.getElementById("message").value.trim();
+      const subject = encodeURIComponent(`[InstaFastSave] ${type}`);
+      const body = encodeURIComponent(`Issue: ${type}
+Instagram Link: ${link || 'N/A'}
+
+Details:
+${msg}`);
+      window.location.href = `mailto:amitsingh87417@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
