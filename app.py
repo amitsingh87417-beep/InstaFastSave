@@ -2,34 +2,90 @@ import os
 import shutil
 import subprocess
 import requests
-from flask import Flask, render_template, request, jsonify, Response
+from datetime import datetime, timezone
+from flask import Flask, render_template, request, jsonify, Response, send_from_directory
 from flask_cors import CORS
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="static", template_folder="templates")
 CORS(app)
 
-RAPIDAPI_KEY = os.environ.get("RAPIDAPI_KEY", "").strip()
+SITE_URL = os.environ.get("SITE_URL", "https://instafastsave.onrender.com").rstrip("/")
+
 RAPIDAPI_HOST = os.environ.get(
     "RAPIDAPI_HOST",
     "instagram-downloader-download-instagram-stories-videos4.p.rapidapi.com"
 ).strip()
 
+def get_api_keys():
+    """Render Environment Variables se sabhi RapidAPI keys collect karta hai"""
+    keys = []
+    main_key = os.environ.get("RAPIDAPI_KEY", "").strip()
+    if main_key:
+        for k in main_key.split(","):
+            if k.strip():
+                keys.append(k.strip())
+
+    for i in range(2, 11):
+        extra = os.environ.get(f"RAPIDAPI_KEY_{i}", "").strip()
+        if extra and extra not in keys:
+            keys.append(extra)
+
+    return keys
+
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return render_template("index.html", site_url=SITE_URL)
+
+# Keep-alive endpoints for Render anti-sleep (UptimeRobot / Cron-job.org)
+@app.route("/ping")
+@app.route("/health")
+def health_check():
+    return jsonify({
+        "status": "ok",
+        "service": "InstaFastSave",
+        "keys_loaded": len(get_api_keys()),
+        "timestamp": datetime.now(timezone.utc).isoformat()
+    }), 200
+
+# Root favicon & manifest routes for Google Search & Browsers
+@app.route("/favicon.ico")
+def favicon_ico():
+    return send_from_directory(app.static_folder, "favicon.ico", mimetype="image/vnd.microsoft.icon")
+
+@app.route("/favicon.svg")
+def favicon_svg():
+    return send_from_directory(app.static_folder, "favicon.svg", mimetype="image/svg+xml")
+
+@app.route("/favicon.png")
+def favicon_png():
+    return send_from_directory(app.static_folder, "favicon.png", mimetype="image/png")
+
+@app.route("/apple-touch-icon.png")
+def apple_touch_icon():
+    return send_from_directory(app.static_folder, "apple-touch-icon.png", mimetype="image/png")
+
+@app.route("/site.webmanifest")
+def webmanifest():
+    return send_from_directory(app.static_folder, "site.webmanifest", mimetype="application/manifest+json")
 
 @app.route("/robots.txt")
 def robots():
-    txt = f"User-agent: *\nAllow: /\nSitemap: {request.url_root}sitemap.xml"
+    txt = f"""User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: {SITE_URL}/sitemap.xml
+"""
     return Response(txt, mimetype="text/plain")
 
 @app.route("/sitemap.xml")
 def sitemap():
-    base = request.url_root.rstrip("/")
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>{base}/</loc>
+    <loc>{SITE_URL}/</loc>
+    <lastmod>{today}</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -37,7 +93,6 @@ def sitemap():
     return Response(xml, mimetype="application/xml")
 
 def extract_media_items(data, mode="Reels"):
-    """API ke kisi bhi JSON format se download links aur thumbnails nikalta hai"""
     items = []
 
     def add_item(url, thumb="", mtype="video", label=""):
@@ -55,7 +110,6 @@ def extract_media_items(data, mode="Reels"):
             for el in obj:
                 parse(el)
         elif isinstance(obj, dict):
-            # Direct media object check
             dl_url = obj.get("url") or obj.get("download_url") or obj.get("video_url") or obj.get("image_url")
             thumb = obj.get("thumbnail") or obj.get("thumb") or obj.get("cover") or ""
             raw_type = str(obj.get("type", "")).lower()
@@ -64,14 +118,12 @@ def extract_media_items(data, mode="Reels"):
                 is_photo = "image" in raw_type or "photo" in raw_type or ".jpg" in dl_url or ".webp" in dl_url
                 add_item(dl_url, thumb if isinstance(thumb, str) else "", "photo" if is_photo else "video")
 
-            # Nested keys check
             for key in ("media", "data", "result", "results", "items", "medias"):
                 if key in obj and isinstance(obj[key], (list, dict)):
                     parse(obj[key])
 
     parse(data)
 
-    # Duplicate URLs hatayein
     unique = []
     seen = set()
     for it in items:
@@ -89,10 +141,10 @@ def fetch_instagram_media():
     if not user_input:
         return jsonify({"success": False, "error": "Please enter an Instagram link or username."}), 400
 
-    if not RAPIDAPI_KEY:
-        return jsonify({"success": False, "error": "Server mein RAPIDAPI_KEY set nahi hai."}), 500
+    api_keys = get_api_keys()
+    if not api_keys:
+        return jsonify({"success": False, "error": "Server mein koi bhi RAPIDAPI_KEY set nahi hai."}), 500
 
-    # Agar user ne sirf @username diya ho (Story ya DP ke liye), toh URL bana dein
     if not user_input.startswith("http"):
         clean_user = user_input.lstrip("@").strip("/")
         if mode == "Story":
@@ -100,38 +152,38 @@ def fetch_instagram_media():
         else:
             user_input = f"https://www.instagram.com/{clean_user}/"
 
-    headers = {
-        "x-rapidapi-key": RAPIDAPI_KEY,
-        "x-rapidapi-host": RAPIDAPI_HOST
-    }
+    api_url = f"https://{RAPIDAPI_HOST}/convert"
+    last_error = "Media nahi mila. Check karein ki account Public ho aur link sahi ho."
 
-    try:
-        api_url = f"https://{RAPIDAPI_HOST}/convert"
-        res = requests.get(api_url, headers=headers, params={"url": user_input}, timeout=25)
+    for key in api_keys:
+        headers = {
+            "x-rapidapi-key": key,
+            "x-rapidapi-host": RAPIDAPI_HOST
+        }
+        try:
+            res = requests.get(api_url, headers=headers, params={"url": user_input}, timeout=25)
 
-        if res.status_code == 403:
-            return jsonify({
-                "success": False,
-                "error": "RapidAPI par is API ka Free Plan subscribe nahi hai. Pehle Subscribe karein."
-            }), 403
+            if res.status_code in (403, 429):
+                last_error = "API key ki limit khatam ho gayi hai. Nayi key add karein."
+                continue
 
-        res_json = res.json()
-        media_list = extract_media_items(res_json, mode=mode)
+            if res.status_code != 200:
+                continue
 
-        if not media_list:
-            return jsonify({
-                "success": False,
-                "error": "Media nahi mila. Check karein ki account Public ho aur link sahi ho."
-            }), 404
+            res_json = res.json()
+            media_list = extract_media_items(res_json, mode=mode)
 
-        return jsonify({"success": True, "media": media_list})
+            if media_list:
+                return jsonify({"success": True, "media": media_list})
 
-    except Exception as e:
-        return jsonify({"success": False, "error": f"Server error: {str(e)}"}), 500
+        except Exception as e:
+            last_error = f"Server error: {str(e)}"
+            continue
+
+    return jsonify({"success": False, "error": last_error}), 404
 
 @app.route("/api/proxy-download")
 def proxy_download():
-    """Direct user ke device mein file save karwane ke liye"""
     file_url = request.args.get("url")
     media_type = request.args.get("type", "video")
 
