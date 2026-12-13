@@ -45,82 +45,34 @@
     "description": "{{ page.description }}"
   }
 
-    // 1. PWA Service Worker & Install App Button
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("/sw.js").catch(() => {});
+    // 5. Mobile 3-Dot Menu Drawer
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    if (menuBtn && mobileDrawer) {
+      menuBtn.addEventListener("click", () => {
+        mobileDrawer.classList.toggle("open");
+        menuBtn.textContent = mobileDrawer.classList.contains("open") ? "✕" : "⋮";
       });
-    }
-
-    let deferredPrompt = null;
-    const installAppBtn = document.getElementById("installAppBtn");
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      if (installAppBtn) installAppBtn.style.display = "inline-flex";
-    });
-
-    if (installAppBtn) {
-      installAppBtn.addEventListener("click", async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        installAppBtn.style.display = "none";
-      });
-    }
-
-    // 2. One-Click Share Button
-    const shareSiteBtn = document.getElementById("shareSiteBtn");
-    if (shareSiteBtn) {
-      shareSiteBtn.addEventListener("click", async () => {
-        const shareData = {
-          title: "InstaFastSave — Free HD Instagram Downloader",
-          text: "Download Instagram Reels, Stories, HD DP & Audio MP3 for free without watermark!",
-          url: window.location.href
-        };
-        if (navigator.share) {
-          try { await navigator.share(shareData); } catch {}
-        } else {
-          try {
-            await navigator.clipboard.writeText(window.location.href);
-            shareSiteBtn.textContent = "✅ Copied!";
-            setTimeout(() => { shareSiteBtn.textContent = "📤 Share"; }, 2000);
-          } catch {}
+      document.addEventListener("click", (e) => {
+        if (!mobileDrawer.contains(e.target) && !menuBtn.contains(e.target)) {
+          mobileDrawer.classList.remove("open");
+          menuBtn.textContent = "⋮";
         }
       });
     }
 
-    // 3. Hindi / English Language Toggle
-    const langToggle = document.getElementById("langToggle");
-    let currentLang = localStorage.getItem("ifs_lang") || "en";
-
-    function applyLang(lang) {
-      currentLang = lang;
-      localStorage.setItem("ifs_lang", lang);
-      const dlSpan = downloadBtn.querySelector("span");
-      const noLogin = document.getElementById("noLoginText");
-      const heroTag = document.querySelector(".hero-tag");
-      if (lang === "hi") {
-        langToggle.textContent = "EN";
-        if (dlSpan) dlSpan.textContent = "डाउनलोड HD";
-        if (!urlInput.value.trim()) pasteBtn.textContent = "पेस्ट करें";
-        if (noLogin) noLogin.textContent = "🔒 लॉगिन की ज़रूरत नहीं";
-        if (heroTag) heroTag.textContent = "⚡ 100% फ्री • फुल HD 1080p • बिना वॉटरमार्क";
-      } else {
-        langToggle.textContent = "हिंदी";
-        if (dlSpan) dlSpan.textContent = "Download HD";
-        if (!urlInput.value.trim()) pasteBtn.textContent = "Paste";
-        if (noLogin) noLogin.textContent = "🔒 No Login Needed";
-        if (heroTag) heroTag.textContent = "⚡ 100% Free • Full HD 1080p • No Watermark";
-      }
-    }
-
-    if (langToggle) {
-      langToggle.addEventListener("click", () => {
-        applyLang(currentLang === "en" ? "hi" : "en");
+    // 6. Download Another / New Link Button
+    const downloadAnotherBtn = document.getElementById("downloadAnotherBtn");
+    if (downloadAnotherBtn) {
+      downloadAnotherBtn.addEventListener("click", () => {
+        urlInput.value = "";
+        pasteBtn.textContent = currentLang === "hi" ? "पेस्ट करें" : "Paste";
+        resultsGrid.innerHTML = "";
+        const rh = document.getElementById("resultsHeader");
+        if (rh) rh.style.display = "none";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setTimeout(() => urlInput.focus(), 300);
       });
-      applyLang(currentLang);
     }
   </script>
 
@@ -770,61 +722,226 @@
       .stats-strip { grid-template-columns: repeat(2, 1fr); }
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
     .lang-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: #f8fafc;
-      border: 1px solid var(--border-strong);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.08); color: #f8fafc;
+      border: 1px solid var(--border-strong); border-radius: 999px;
+      padding: 6px 11px; font-size: 0.76rem; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
     .lang-btn:hover { background: rgba(255, 255, 255, 0.16); }
     .install-btn {
-      display: none;
-      background: var(--grad);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 4px 14px rgba(236, 72, 153, 0.35);
+      display: none; background: var(--grad); color: #fff; border: none;
+      border-radius: 999px; padding: 6px 12px; font-size: 0.76rem; font-weight: 800;
+      cursor: pointer; white-space: nowrap; box-shadow: 0 4px 14px rgba(236, 72, 153, 0.35);
     }
     .share-btn {
-      background: rgba(99, 102, 241, 0.16);
-      color: #c7d2fe;
-      border: 1px solid rgba(99, 102, 241, 0.4);
-      border-radius: 999px;
-      padding: 4px 11px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
+      background: rgba(99, 102, 241, 0.16); color: #c7d2fe;
+      border: 1px solid rgba(99, 102, 241, 0.4); border-radius: 999px;
+      padding: 4px 11px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
     }
     .share-btn:hover { background: rgba(99, 102, 241, 0.3); color: #fff; }
     .btn-thumb {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      background: rgba(236, 72, 153, 0.14);
-      color: #fbcfe8;
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 8px 12px;
-      border-radius: 10px;
+      display: block; text-align: center; text-decoration: none;
+      background: rgba(236, 72, 153, 0.14); color: #fbcfe8; font-weight: 700;
+      font-size: 0.82rem; padding: 8px 12px; border-radius: 10px;
       border: 1px solid rgba(236, 72, 153, 0.35);
     }
+    .trust-badges {
+      margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 8px 14px; font-size: 0.78rem; color: #cbd5e1; font-weight: 600;
+    }
+    .trust-badges span {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .review-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .review-head { display: flex; align-items: center; gap: 10px; }
+    .review-avatar {
+      width: 40px; height: 40px; border-radius: 50%; background: var(--grad);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 0.95rem; color: #fff; flex-shrink: 0;
+    }
+    .review-meta strong { display: block; font-size: 0.94rem; color: #fff; }
+    .review-meta span { font-size: 0.76rem; color: var(--muted); }
+    .review-card p { font-size: 0.87rem; color: #cbd5e1; line-height: 1.55; }
+    .blog-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px; text-decoration: none; color: inherit;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .blog-card:hover { transform: translateY(-3px); border-color: rgba(236, 72, 153, 0.45); }
+    .blog-tag {
+      display: inline-block; width: fit-content; font-size: 0.72rem; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px; background: var(--grad-soft); color: #fbcfe8;
+    }
+    .blog-card h3 { font-size: 1.02rem; font-weight: 800; color: #fff; line-height: 1.35; }
+    .blog-card p { font-size: 0.85rem; color: var(--muted); }
+    .blog-more { font-size: 0.82rem; font-weight: 800; color: #ec4899; }
+    .footer-grid {
+      max-width: 960px; margin: 0 auto 24px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: left;
+    }
+    .footer-col h4 {
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.8px;
+      color: #fff; margin-bottom: 10px;
+    }
+    .footer-col a {
+      display: block; color: var(--muted); text-decoration: none;
+      font-size: 0.84rem; margin-bottom: 7px; transition: color 0.2s;
+    }
+    .footer-col a:hover { color: #ec4899; }
+    .scroll-top-btn {
+      position: fixed; bottom: 20px; right: 18px; z-index: 70;
+      width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-strong);
+      background: rgba(15, 20, 36, 0.92); color: #fff; font-size: 1.15rem; font-weight: 900;
+      cursor: pointer; display: none; align-items: center; justify-content: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5); backdrop-filter: blur(10px);
+    }
+    .scroll-top-btn:hover { background: var(--grad); border-color: transparent; }
     @media (max-width: 720px) {
       .live-pill { display: none; }
+      .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 18px; }
+    }
+
+    /* Mobile Menu Button & Drawer */
+    .menu-btn {
+      display: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      font-size: 1.2rem;
+      font-weight: 900;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 61px;
+      left: 0;
+      right: 0;
+      z-index: 59;
+      background: rgba(7, 10, 20, 0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 14px 18px 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.75);
+    }
+    .mobile-drawer.open { display: block; }
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .drawer-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .drawer-link:hover { background: rgba(236, 72, 153, 0.18); border-color: rgba(236, 72, 153, 0.45); }
+    .drawer-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .drawer-footer-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+
+    /* Animated Progress Bar */
+    .progress-wrap {
+      display: none;
+      margin-top: 14px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 999px;
+      height: 6px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 35%;
+      background: var(--grad);
+      border-radius: 999px;
+      animation: indeterminate 1.2s infinite ease-in-out;
+    }
+    @keyframes indeterminate {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(320%); }
+    }
+
+    /* Compact, Sharp Result Card */
+    .results-header {
+      display: none;
+      margin-top: 20px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .results-header strong { font-size: 0.95rem; color: #4ade80; }
+    .btn-another {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .media-preview {
+      max-height: 300px;
+      aspect-ratio: auto !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #03050a;
+    }
+    .media-preview img,
+    .media-preview video {
+      max-height: 300px;
+      width: 100%;
+      object-fit: contain;
+    }
+    .sub-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn-copy-url {
+      display: block;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    @media (max-width: 720px) {
+      .menu-btn { display: inline-flex; }
     }
   </style>
   {% if ga_id %}
@@ -859,9 +976,29 @@
         <button type="button" class="lang-btn" id="langToggle" title="Switch Language">हिंदी</button>
         <button type="button" class="install-btn" id="installAppBtn">📲 Install App</button>
         <span class="live-pill"><span class="pulse-dot"></span> Online</span>
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open Menu">⋮</button>
       </div>
     </div>
   </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <div class="drawer-grid">
+      <a href="/reels-downloader" class="drawer-link">🎬 Reels HD</a>
+      <a href="/story-saver" class="drawer-link">⭕ Story Saver</a>
+      <a href="/hd-dp-downloader" class="drawer-link">👤 HD DP</a>
+      <a href="/audio-mp3" class="drawer-link">🎵 Audio MP3</a>
+      <a href="/video-downloader" class="drawer-link">📹 Video HD</a>
+      <a href="/photo-downloader" class="drawer-link">🖼️ Photo HD</a>
+      <a href="/carousel-downloader" class="drawer-link">📚 Carousel</a>
+      <a href="/highlights-downloader" class="drawer-link">✨ Highlights</a>
+    </div>
+    <div class="drawer-footer-links">
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact / Report</a>
+      <a href="/privacy-policy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </div>
+  </div>
 
   <main>
     <section class="hero">
@@ -911,6 +1048,14 @@
           </span>
         </div>
 
+        <div class="trust-badges">
+          <span>🕵️ 100% Anonymous</span>
+          <span>✓ No Login</span>
+          <span>⚡ Ultra-Fast</span>
+          <span>★ Free Forever</span>
+          <span>📱 Any Device</span>
+        </div>
+
         <div class="history-wrap" id="historyWrap">
           <div class="history-head">
             <span>🕒 Recent Links</span>
@@ -919,7 +1064,12 @@
           <div class="history-list" id="historyList"></div>
         </div>
 
+        <div class="progress-wrap" id="progressWrap"><div class="progress-bar"></div></div>
         <div class="status-box" id="statusBox"></div>
+        <div class="results-header" id="resultsHeader">
+          <strong id="resultsCount">✅ Ready to Download</strong>
+          <button type="button" class="btn-another" id="downloadAnotherBtn">🔄 New Link</button>
+        </div>
         <div class="results-grid" id="resultsGrid"></div>
       </section>
     </div>
@@ -1010,21 +1160,90 @@
     </section>
 
 
-    <section class="section" id="guides">
-      <h2 class="section-title" id="guidesTitle">Quick Guides &amp; Tips (2027)</h2>
-      <div class="faq-list">
-        <details>
-          <summary>Instagram Reels Bina Watermark Kaise Download Karein?</summary>
-          <p>Instagram app mein kisi bhi public Reel ke Share icon par tap karein aur <strong>Copy Link</strong> chunein. Phir InstaFastSave par aakar link paste karein aur <strong>Download HD</strong> par click karein — original MP4 video bina kisi Instagram watermark ke aapki gallery mein save ho jayegi.</p>
-        </details>
-        <details>
-          <summary>Instagram Reels ka Audio (MP3) Kaise Nikalein?</summary>
-          <p>Upar diye gaye <strong>🎵 Audio MP3</strong> tab ko select karein, Reel ka link paste karein aur Download par click karein. Aapko direct MP3 audio file mil jayegi jise aap ringtone ya editing mein use kar sakte hain.</p>
-        </details>
-        <details>
-          <summary>Bina Login Kiye Instagram Story &amp; HD DP Kaise Dekhein?</summary>
-          <p><strong>⭕ Story</strong> ya <strong>👤 HD DP</strong> tab chunein aur kisi bhi public account ka <strong>@username</strong> (bina password ya login ke) type karein. Aap anonymous tarike se HD Story aur full-size Profile Picture download kar sakte hain.</p>
-        </details>
+    <section class="section" id="use-cases">
+      <h2 class="section-title">How People Use InstaFastSave</h2>
+      <div class="bento-grid">
+        <div class="bento-card">
+          <div class="bento-icon">🕵️</div>
+          <h3>Browse Anonymously</h3>
+          <p>Watch public Instagram Stories and Highlights without showing up in anyone's viewer list or logging in.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">⏳</div>
+          <h3>Save Before 24h Expiry</h3>
+          <p>Stories vanish after 24 hours. Download the moments, tutorials, and reels you want to keep forever in HD.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">🎬</div>
+          <h3>Creator &amp; Editor Toolkit</h3>
+          <p>Grab clean watermark-free Reels, HD cover thumbnails, and trending MP3 audio tracks for inspiration and archiving.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <h2 class="section-title">Trusted by Creators &amp; Analysts</h2>
+      <div class="bento-grid">
+        <div class="review-card">
+          <div class="review-head">
+            <div class="review-avatar">RK</div>
+            <div class="review-meta">
+              <strong>Content Creator</strong>
+              <span>Reels &amp; Audio Archiving</span>
+            </div>
+          </div>
+          <p>"Super clean and fast on mobile. I use it daily to back up my own Reels without the Instagram watermark and grab HD thumbnails in one tap."</p>
+        </div>
+        <div class="review-card">
+          <div class="review-head">
+            <div class="review-avatar">PS</div>
+            <div class="review-meta">
+              <strong>Social Media Manager</strong>
+              <span>Brand &amp; Trend Research</span>
+            </div>
+          </div>
+          <p>"Checking competitor Stories and saving campaign Highlights without logging into client accounts saves me so much time every week."</p>
+        </div>
+        <div class="review-card">
+          <div class="review-head">
+            <div class="review-avatar">AM</div>
+            <div class="review-meta">
+              <strong>Digital Researcher</strong>
+              <span>Public Account Verification</span>
+            </div>
+          </div>
+          <p>"No forced signups, works on both Android and laptop, and the anonymous Story viewer loads almost instantly."</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="blog">
+      <h2 class="section-title">Guides &amp; Helpful Articles</h2>
+      <div class="bento-grid">
+        <a href="/blog/watch-instagram-stories-anonymously" class="blog-card">
+          <div>
+            <span class="blog-tag">Story Guide</span>
+            <h3 style="margin-top:10px;">How to Watch Instagram Stories Anonymously Without Being Seen</h3>
+            <p style="margin-top:6px;">View and download public IG Stories in HD without appearing in viewer lists.</p>
+          </div>
+          <span class="blog-more">Read more →</span>
+        </a>
+        <a href="/blog/download-instagram-reels-without-watermark" class="blog-card">
+          <div>
+            <span class="blog-tag">Reels Guide</span>
+            <h3 style="margin-top:10px;">How to Download Instagram Reels in 1080p HD Without Watermark</h3>
+            <p style="margin-top:6px;">Step-by-step guide to saving clean MP4 Reels, HD thumbnails, and MP3 audio.</p>
+          </div>
+          <span class="blog-more">Read more →</span>
+        </a>
+        <a href="/blog/private-instagram-account-viewer-truth" class="blog-card">
+          <div>
+            <span class="blog-tag">Privacy &amp; Safety</span>
+            <h3 style="margin-top:10px;">Can You View Private Instagram Accounts? The Real Truth</h3>
+            <p style="margin-top:6px;">Understand how Instagram privacy works and avoid fake login-stealing sites.</p>
+          </div>
+          <span class="blog-more">Read more →</span>
+        </a>
       </div>
     </section>
 
@@ -1046,27 +1265,41 @@
   </main>
 
   <footer>
-    <div class="footer-tools">
-      <a href="/reels-downloader">Reels Downloader</a>
-      <a href="/story-saver">Story Saver</a>
-      <a href="/hd-dp-downloader">HD DP Downloader</a>
-      <a href="/audio-mp3">Audio MP3</a>
-      <a href="/video-downloader">Video Downloader</a>
-      <a href="/photo-downloader">Photo Downloader</a>
-      <a href="/carousel-downloader">Carousel Downloader</a>
-      <a href="/highlights-downloader">Highlights</a>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Instagram Tools</h4>
+        <a href="/reels-downloader">Reels Downloader HD</a>
+        <a href="/story-saver">Anonymous Story Saver</a>
+        <a href="/hd-dp-downloader">HD Profile DP Downloader</a>
+        <a href="/audio-mp3">Reels Audio MP3</a>
+        <a href="/video-downloader">Video Downloader</a>
+        <a href="/photo-downloader">Photo &amp; Carousel Saver</a>
+        <a href="/highlights-downloader">Highlights Downloader</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company &amp; Guides</h4>
+        <a href="/about">About Us</a>
+        <a href="/contact">Contact / Report Issue</a>
+        <a href="/blog/watch-instagram-stories-anonymously">Anonymous Story Guide</a>
+        <a href="/blog/download-instagram-reels-without-watermark">No-Watermark Reels Guide</a>
+        <a href="/blog/private-instagram-account-viewer-truth">Private Account Truth</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal &amp; Network</h4>
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/disclaimer">DMCA &amp; Disclaimer</a>
+        <a href="https://sarkari-jobs-fast.onrender.com/" target="_blank" rel="noopener noreferrer">Sarkari Jobs Fast ↗</a>
+        <a href="https://growglobalsocial.vercel.app/" target="_blank" rel="noopener noreferrer">Grow Global Social ↗</a>
+      </div>
     </div>
     <p><strong>InstaFastSave</strong> &copy; 2027 &bull; Ultra-Fast HD Instagram Downloader</p>
-    <p class="meta-links" style="margin-top:10px;">
-      <a href="/privacy-policy">Privacy Policy</a>
-      <a href="/terms">Terms of Service</a>
-      <a href="/disclaimer">DMCA &amp; Disclaimer</a>
-      <a href="/contact">Contact / Report</a>
-    </p>
     <p style="margin-top:8px; font-size:0.78rem; opacity:0.7;">
       InstaFastSave is an independent tool and is not affiliated with Instagram or Meta.
     </p>
   </footer>
+
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">↑</button>
 
   <!-- ADSTERRA SOCIAL BAR SLOT -->
 
@@ -1187,6 +1420,10 @@
       }
 
       resultsGrid.innerHTML = "";
+      const resultsHeader = document.getElementById("resultsHeader");
+      const progressWrap = document.getElementById("progressWrap");
+      if (resultsHeader) resultsHeader.style.display = "none";
+      if (progressWrap) progressWrap.style.display = "block";
       statusBox.className = "status-box loading";
       statusBox.innerHTML = '<span class="spinner"></span> Fetching HD media from Instagram...';
       downloadBtn.disabled = true;
@@ -1207,6 +1444,11 @@
         saveHistory(url);
         statusBox.className = "status-box";
         statusBox.innerHTML = "";
+        if (resultsHeader) {
+          resultsHeader.style.display = "flex";
+          const rc = document.getElementById("resultsCount");
+          if (rc) rc.textContent = `✅ ${data.media.length} HD File${data.media.length > 1 ? "s" : ""} Ready`;
+        }
 
         data.media.forEach((item, idx) => {
           const card = document.createElement("div");
@@ -1229,14 +1471,36 @@
             <div class="media-actions">
               <a class="btn-save" href="${proxyUrl}" download>⬇ Download ${item.type === "audio" ? "MP3" : "HD"}</a>
               ${item.thumb ? `<a class="btn-thumb" href="/api/proxy-download?url=${encodeURIComponent(item.thumb)}&type=photo" download>🖼️ Save HD Thumbnail</a>` : ""}
-              <a class="btn-direct" href="${item.url}" target="_blank" rel="noopener noreferrer">Open Direct Link ↗</a>
+              <div class="sub-actions">
+                <a class="btn-direct" href="${item.url}" target="_blank" rel="noopener noreferrer">Open ↗</a>
+                <button type="button" class="btn-copy-url" data-url="${item.url}">📋 Copy Link</button>
+              </div>
             </div>
           `;
           resultsGrid.appendChild(card);
         });
+
+        // Attach Copy Link buttons
+        resultsGrid.querySelectorAll(".btn-copy-url").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(btn.dataset.url);
+              btn.textContent = "✅ Copied";
+              setTimeout(() => { btn.textContent = "📋 Copy Link"; }, 1800);
+            } catch {}
+          });
+        });
+
+        // Smooth Auto-Scroll directly to the result so user doesn't have to scroll down
+        setTimeout(() => {
+          const target = document.getElementById("resultsHeader") || resultsGrid;
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 120);
       } catch (err) {
         showError("Network error! Please check your connection and try again.");
       } finally {
+        const progressWrap = document.getElementById("progressWrap");
+        if (progressWrap) progressWrap.style.display = "none";
         downloadBtn.disabled = false;
       }
     }
@@ -1244,6 +1508,97 @@
     function showError(msg) {
       statusBox.className = "status-box error";
       statusBox.textContent = msg;
+    }
+
+    // 1. PWA Service Worker & Install App Button
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      });
+    }
+
+    let deferredPrompt = null;
+    const installAppBtn = document.getElementById("installAppBtn");
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (installAppBtn) installAppBtn.style.display = "inline-flex";
+    });
+
+    if (installAppBtn) {
+      installAppBtn.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installAppBtn.style.display = "none";
+      });
+    }
+
+    // 2. One-Click Share Button
+    const shareSiteBtn = document.getElementById("shareSiteBtn");
+    if (shareSiteBtn) {
+      shareSiteBtn.addEventListener("click", async () => {
+        const shareData = {
+          title: "InstaFastSave — Free HD Instagram Downloader",
+          text: "Download Instagram Reels, Stories, HD DP & Audio MP3 for free without watermark!",
+          url: window.location.href
+        };
+        if (navigator.share) {
+          try { await navigator.share(shareData); } catch {}
+        } else {
+          try {
+            await navigator.clipboard.writeText(window.location.href);
+            shareSiteBtn.textContent = "✅ Copied!";
+            setTimeout(() => { shareSiteBtn.textContent = "📤 Share"; }, 2000);
+          } catch {}
+        }
+      });
+    }
+
+    // 3. Hindi / English Language Toggle
+    const langToggle = document.getElementById("langToggle");
+    let currentLang = localStorage.getItem("ifs_lang") || "en";
+
+    function applyLang(lang) {
+      currentLang = lang;
+      localStorage.setItem("ifs_lang", lang);
+      const dlSpan = downloadBtn.querySelector("span");
+      const noLogin = document.getElementById("noLoginText");
+      const heroTag = document.querySelector(".hero-tag");
+      if (lang === "hi") {
+        langToggle.textContent = "EN";
+        if (dlSpan) dlSpan.textContent = "डाउनलोड HD";
+        if (!urlInput.value.trim()) pasteBtn.textContent = "पेस्ट करें";
+        if (noLogin) noLogin.textContent = "🔒 लॉगिन की ज़रूरत नहीं";
+        if (heroTag) heroTag.textContent = "⚡ 100% फ्री • फुल HD 1080p • बिना वॉटरमार्क";
+      } else {
+        langToggle.textContent = "हिंदी";
+        if (dlSpan) dlSpan.textContent = "Download HD";
+        if (!urlInput.value.trim()) pasteBtn.textContent = "Paste";
+        if (noLogin) noLogin.textContent = "🔒 No Login Needed";
+        if (heroTag) heroTag.textContent = "⚡ 100% Free • Full HD 1080p • No Watermark";
+      }
+    }
+
+    if (langToggle) {
+      langToggle.addEventListener("click", () => {
+        applyLang(currentLang === "en" ? "hi" : "en");
+      });
+      applyLang(currentLang);
+    }
+
+    // 4. Floating Scroll-to-Top Button
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+    window.addEventListener("scroll", () => {
+      if (scrollTopBtn) {
+        scrollTopBtn.style.display = window.scrollY > 360 ? "flex" : "none";
+      }
+    });
+    if (scrollTopBtn) {
+      scrollTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
     }
   </script>
 </body>
