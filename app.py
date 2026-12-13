@@ -10,14 +10,116 @@ app = Flask(__name__, static_folder="static", template_folder="templates")
 CORS(app)
 
 SITE_URL = os.environ.get("SITE_URL", "https://instafastsave.onrender.com").rstrip("/")
+GA_ID = os.environ.get("GA_MEASUREMENT_ID", "").strip()
 
 RAPIDAPI_HOST = os.environ.get(
     "RAPIDAPI_HOST",
     "instagram-downloader-download-instagram-stories-videos4.p.rapidapi.com"
 ).strip()
 
+SEO_PAGES = {
+    "/": {
+        "mode": "Reels",
+        "title": "InstaFastSave (2027) — Free Instagram Reels, Story, DP & Audio Downloader HD",
+        "description": "InstaFastSave is the fastest free online Instagram Downloader. Download Instagram Reels, Stories, HD Profile DP, Audio MP3, Videos, Photos & Carousels in Full HD without login.",
+        "keywords": "InstaFastSave, Instagram Downloader 2027, Instagram Reels Downloader, Instagram Story Saver, Instagram HD DP Downloader, Instagram Audio MP3, Free IG Video Downloader",
+        "h1_top": "Instagram ",
+        "h1_grad": "All-in-One",
+        "h1_bottom": "Fast Downloader",
+        "subtitle": "Download Instagram Reels, Stories, HD Profile DP, Audio MP3, Videos, Photos & Carousels in original quality on Mobile, PC & Laptop.",
+        "priority": "1.0"
+    },
+    "/reels-downloader": {
+        "mode": "Reels",
+        "title": "Instagram Reels Downloader HD (2027) — Download IG Reels MP4 | InstaFastSave",
+        "description": "Download Instagram Reels in Full HD 1080p MP4 with audio and no watermark. Fast, free Instagram Reels downloader for Android, iPhone, PC & Laptop.",
+        "keywords": "Instagram Reels Downloader, Download Instagram Reels HD, IG Reels MP4 Download, Reels Downloader without watermark, Instagram reels kaise download kare",
+        "h1_top": "Instagram ",
+        "h1_grad": "Reels Downloader",
+        "h1_bottom": "Full HD 1080p",
+        "subtitle": "Save any public Instagram Reel in original MP4 HD quality with sound, completely free and without watermark.",
+        "priority": "0.95"
+    },
+    "/story-saver": {
+        "mode": "Story",
+        "title": "Instagram Story Saver (2027) — Download IG Stories Anonymously | InstaFastSave",
+        "description": "View and download public Instagram Stories anonymously in HD. Just enter @username or paste Story link on InstaFastSave — no login needed.",
+        "keywords": "Instagram Story Saver, Download Instagram Story, IG Story Viewer Anonymous, Save Instagram Stories HD",
+        "h1_top": "Instagram ",
+        "h1_grad": "Story Saver",
+        "h1_bottom": "Anonymous & HD",
+        "subtitle": "Enter any public @username or paste a Story link to download Instagram Stories in HD without login.",
+        "priority": "0.95"
+    },
+    "/hd-dp-downloader": {
+        "mode": "DP",
+        "title": "Instagram HD DP Downloader (2027) — View & Save Profile Picture | InstaFastSave",
+        "description": "Download any public Instagram Profile Picture (DP) in full HD resolution. Free Instagram DP viewer and downloader without login.",
+        "keywords": "Instagram HD DP Downloader, Instagram Profile Picture Downloader, IG DP Viewer Full Size, Download Insta DP HD",
+        "h1_top": "Instagram ",
+        "h1_grad": "HD DP Downloader",
+        "h1_bottom": "Full-Size Profile Photo",
+        "subtitle": "Type any public Instagram @username or profile link to view and download the Profile Picture in full HD.",
+        "priority": "0.90"
+    },
+    "/audio-mp3": {
+        "mode": "Audio",
+        "title": "Instagram Reels Audio Downloader MP3 (2027) — Save IG Music | InstaFastSave",
+        "description": "Extract and download trending Instagram Reels audio and music as high-quality MP3 files for free on Mobile and PC.",
+        "keywords": "Instagram Reels Audio Downloader, IG to MP3, Download Instagram Audio MP3, Reels Music Downloader",
+        "h1_top": "Instagram ",
+        "h1_grad": "Audio MP3",
+        "h1_bottom": "Reels Music Downloader",
+        "subtitle": "Paste any Instagram Reel link to extract and download the audio track directly in MP3 format.",
+        "priority": "0.90"
+    },
+    "/video-downloader": {
+        "mode": "Video",
+        "title": "Instagram Video Downloader HD (2027) — Save IG Videos MP4 | InstaFastSave",
+        "description": "Free online Instagram Video Downloader. Save Instagram feed videos and IGTV in original HD MP4 quality on Mobile, PC & Laptop.",
+        "keywords": "Instagram Video Downloader, Download IG Videos HD, Save Instagram Video MP4, Free Insta Video Saver",
+        "h1_top": "Instagram ",
+        "h1_grad": "Video Downloader",
+        "h1_bottom": "Original MP4 Quality",
+        "subtitle": "Paste any public Instagram Video or IGTV link to download directly to your gallery or computer.",
+        "priority": "0.90"
+    },
+    "/photo-downloader": {
+        "mode": "Photo",
+        "title": "Instagram Photo Downloader HD (2027) — Save IG Images JPG | InstaFastSave",
+        "description": "Download Instagram photos and high-resolution images in original JPG quality for free. Works on Android, iOS, and PC.",
+        "keywords": "Instagram Photo Downloader, Download IG Images HD, Save Instagram Pictures, Free Insta Photo Saver",
+        "h1_top": "Instagram ",
+        "h1_grad": "Photo Downloader",
+        "h1_bottom": "Original HD Images",
+        "subtitle": "Save single Instagram photos in crisp, original resolution with one click.",
+        "priority": "0.85"
+    },
+    "/carousel-downloader": {
+        "mode": "Carousel",
+        "title": "Instagram Carousel Downloader (2027) — Save All Slides HD | InstaFastSave",
+        "description": "Download multi-photo and multi-video Instagram Carousel posts in HD. Save every slide at once with InstaFastSave.",
+        "keywords": "Instagram Carousel Downloader, Download IG Album, Save Multiple Instagram Photos, IG Slider Downloader",
+        "h1_top": "Instagram ",
+        "h1_grad": "Carousel Downloader",
+        "h1_bottom": "All Photos & Videos",
+        "subtitle": "Paste any multi-slide Instagram Carousel post link to preview and download every photo and video.",
+        "priority": "0.85"
+    },
+    "/highlights-downloader": {
+        "mode": "Highlights",
+        "title": "Instagram Highlights Downloader (2027) — Save IG Highlights HD | InstaFastSave",
+        "description": "Download Instagram Story Highlights in Full HD for free without login. Works on Mobile, PC & Laptop.",
+        "keywords": "Instagram Highlights Downloader, Download IG Highlights, Save Story Highlights HD",
+        "h1_top": "Instagram ",
+        "h1_grad": "Highlights",
+        "h1_bottom": "HD Downloader",
+        "subtitle": "Save public Instagram Highlights easily by pasting the link or entering @username.",
+        "priority": "0.85"
+    }
+}
+
 def get_api_keys():
-    """Render Environment Variables se sabhi RapidAPI keys collect karta hai"""
     keys = []
     main_key = os.environ.get("RAPIDAPI_KEY", "").strip()
     if main_key:
@@ -32,11 +134,117 @@ def get_api_keys():
 
     return keys
 
+def render_seo_page(path):
+    meta = SEO_PAGES.get(path, SEO_PAGES["/"])
+    canonical = f"{SITE_URL}{path}" if path != "/" else f"{SITE_URL}/"
+    return render_template("index.html", site_url=SITE_URL, page=meta, canonical_url=canonical, current_path=path, ga_id=GA_ID)
+
 @app.route("/")
 def home():
-    return render_template("index.html", site_url=SITE_URL)
+    return render_seo_page("/")
 
-# Keep-alive endpoints for Render anti-sleep (UptimeRobot / Cron-job.org)
+@app.route("/reels-downloader")
+def page_reels():
+    return render_seo_page("/reels-downloader")
+
+@app.route("/story-saver")
+def page_story():
+    return render_seo_page("/story-saver")
+
+@app.route("/hd-dp-downloader")
+def page_dp():
+    return render_seo_page("/hd-dp-downloader")
+
+@app.route("/audio-mp3")
+def page_audio():
+    return render_seo_page("/audio-mp3")
+
+@app.route("/video-downloader")
+def page_video():
+    return render_seo_page("/video-downloader")
+
+@app.route("/photo-downloader")
+def page_photo():
+    return render_seo_page("/photo-downloader")
+
+@app.route("/carousel-downloader")
+def page_carousel():
+    return render_seo_page("/carousel-downloader")
+
+@app.route("/highlights-downloader")
+def page_highlights():
+    return render_seo_page("/highlights-downloader")
+
+
+LEGAL_PAGES = {
+    "/privacy-policy": {
+        "title": "Privacy Policy — InstaFastSave",
+        "heading": "Privacy Policy",
+        "updated": "January 2027",
+        "body": """
+        <p>At <strong>InstaFastSave</strong>, your privacy is our top priority. This Privacy Policy explains what information we collect and how we use it.</p>
+        <h3>1. No Login or Personal Data Required</h3>
+        <p>We do not require you to log in to Instagram or create an account. We do not store your downloaded videos, photos, or Instagram links on our servers.</p>
+        <h3>2. Local Storage</h3>
+        <p>Your "Recent Links" history is stored locally inside your own browser (LocalStorage) for your convenience and can be cleared anytime with one click.</p>
+        <h3>3. Third-Party Ads &amp; Cookies</h3>
+        <p>We may display third-party advertisements (such as Adsterra) to keep this tool 100% free. These ad networks may use cookies or web beacons to show relevant ads.</p>
+        <h3>4. Contact Us</h3>
+        <p>If you have any questions regarding this Privacy Policy, please contact us at: <strong>amitsingh87417@gmail.com</strong></p>
+        """
+    },
+    "/terms": {
+        "title": "Terms of Service — InstaFastSave",
+        "heading": "Terms of Service",
+        "updated": "January 2027",
+        "body": """
+        <p>By accessing and using <strong>InstaFastSave</strong>, you agree to the following terms:</p>
+        <h3>1. Personal Use Only</h3>
+        <p>InstaFastSave is a free online utility designed to help users download publicly available Instagram media for personal, non-commercial use.</p>
+        <h3>2. Respect Copyright</h3>
+        <p>You are solely responsible for ensuring you have the necessary rights or permission from the content owner before downloading, sharing, or reusing any media.</p>
+        <h3>3. Public Content Only</h3>
+        <p>Our tool only works with publicly accessible Instagram links. We do not support bypassing privacy settings or downloading private account content.</p>
+        <h3>4. No Affiliation</h3>
+        <p>InstaFastSave is an independent web tool and is not affiliated with, endorsed by, or connected to Instagram or Meta Platforms, Inc.</p>
+        """
+    },
+    "/disclaimer": {
+        "title": "DMCA & Disclaimer — InstaFastSave",
+        "heading": "DMCA &amp; Disclaimer",
+        "updated": "January 2027",
+        "body": """
+        <p><strong>InstaFastSave</strong> respects the intellectual property rights of creators and complies with the Digital Millennium Copyright Act (DMCA).</p>
+        <h3>1. No Hosted Content</h3>
+        <p>InstaFastSave does not host, store, or archive any Instagram videos, photos, stories, or audio files on its servers. All media is fetched directly from public third-party CDN servers upon user request.</p>
+        <h3>2. Copyright Takedown / Contact</h3>
+        <p>If you are a copyright owner and believe any link or reference on our website infringes your rights, please email us at <strong>amitsingh87417@gmail.com</strong> with details and we will respond promptly.</p>
+        """
+    }
+}
+
+@app.route("/privacy-policy")
+def page_privacy():
+    return render_template("legal.html", site_url=SITE_URL, legal=LEGAL_PAGES["/privacy-policy"], canonical_url=f"{SITE_URL}/privacy-policy")
+
+@app.route("/terms")
+def page_terms():
+    return render_template("legal.html", site_url=SITE_URL, legal=LEGAL_PAGES["/terms"], canonical_url=f"{SITE_URL}/terms")
+
+@app.route("/disclaimer")
+def page_disclaimer():
+    return render_template("legal.html", site_url=SITE_URL, legal=LEGAL_PAGES["/disclaimer"], canonical_url=f"{SITE_URL}/disclaimer")
+
+
+@app.route("/contact")
+def page_contact():
+    return render_template("contact.html", site_url=SITE_URL, canonical_url=f"{SITE_URL}/contact")
+
+@app.route("/sw.js")
+def service_worker():
+    return send_from_directory(app.static_folder, "sw.js", mimetype="application/javascript")
+
+# Keep-alive endpoints for Render anti-sleep
 @app.route("/ping")
 @app.route("/health")
 def health_check():
@@ -47,7 +255,6 @@ def health_check():
         "timestamp": datetime.now(timezone.utc).isoformat()
     }), 200
 
-# Root favicon & manifest routes for Google Search & Browsers
 @app.route("/favicon.ico")
 def favicon_ico():
     return send_from_directory(app.static_folder, "favicon.ico", mimetype="image/vnd.microsoft.icon")
@@ -81,15 +288,16 @@ Sitemap: {SITE_URL}/sitemap.xml
 @app.route("/sitemap.xml")
 def sitemap():
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>{SITE_URL}/</loc>
+    urls_xml = []
+    for path, meta in SEO_PAGES.items():
+        loc = f"{SITE_URL}{path}" if path != "/" else f"{SITE_URL}/"
+        urls_xml.append(f"""  <url>
+    <loc>{loc}</loc>
     <lastmod>{today}</lastmod>
     <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-</urlset>"""
+    <priority>{meta["priority"]}</priority>
+  </url>""")
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls_xml) + "\n</urlset>"
     return Response(xml, mimetype="application/xml")
 
 def extract_media_items(data, mode="Reels"):
