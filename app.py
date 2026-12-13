@@ -119,6 +119,12 @@ SEO_PAGES = {
     }
 }
 
+def get_base_url():
+    env_url = os.environ.get("SITE_URL", "").strip().rstrip("/")
+    if env_url:
+        return env_url
+    return request.url_root.rstrip("/")
+
 def get_api_keys():
     keys = []
     main_key = os.environ.get("RAPIDAPI_KEY", "").strip()
@@ -135,9 +141,10 @@ def get_api_keys():
     return keys
 
 def render_seo_page(path):
+    base = get_base_url()
     meta = SEO_PAGES.get(path, SEO_PAGES["/"])
-    canonical = f"{SITE_URL}{path}" if path != "/" else f"{SITE_URL}/"
-    return render_template("index.html", site_url=SITE_URL, page=meta, canonical_url=canonical, current_path=path, ga_id=GA_ID)
+    canonical = f"{base}{path}" if path != "/" else f"{base}/"
+    return render_template("index.html", site_url=base, page=meta, canonical_url=canonical, current_path=path, ga_id=GA_ID)
 
 @app.route("/")
 def home():
@@ -225,15 +232,18 @@ LEGAL_PAGES = {
 
 @app.route("/privacy-policy")
 def page_privacy():
-    return render_template("legal.html", site_url=SITE_URL, legal=LEGAL_PAGES["/privacy-policy"], canonical_url=f"{SITE_URL}/privacy-policy")
+    base = get_base_url()
+    return render_template("legal.html", site_url=base, legal=LEGAL_PAGES["/privacy-policy"], canonical_url=f"{base}/privacy-policy")
 
 @app.route("/terms")
 def page_terms():
-    return render_template("legal.html", site_url=SITE_URL, legal=LEGAL_PAGES["/terms"], canonical_url=f"{SITE_URL}/terms")
+    base = get_base_url()
+    return render_template("legal.html", site_url=base, legal=LEGAL_PAGES["/terms"], canonical_url=f"{base}/terms")
 
 @app.route("/disclaimer")
 def page_disclaimer():
-    return render_template("legal.html", site_url=SITE_URL, legal=LEGAL_PAGES["/disclaimer"], canonical_url=f"{SITE_URL}/disclaimer")
+    base = get_base_url()
+    return render_template("legal.html", site_url=base, legal=LEGAL_PAGES["/disclaimer"], canonical_url=f"{base}/disclaimer")
 
 
 BLOG_POSTS = {
@@ -295,6 +305,7 @@ BLOG_POSTS = {
 
 @app.route("/about")
 def page_about():
+    base = get_base_url()
     about_data = {
         "title": "About Us — InstaFastSave",
         "heading": "About InstaFastSave",
@@ -307,10 +318,11 @@ def page_about():
         <p>We also build and maintain helpful free web platforms including <a href="https://sarkari-jobs-fast.onrender.com/" target="_blank" style="color:#ec4899;">Sarkari Jobs Fast</a> and <a href="https://growglobalsocial.vercel.app/" target="_blank" style="color:#ec4899;">Grow Global Social</a>.</p>
         """
     }
-    return render_template("legal.html", site_url=SITE_URL, legal=about_data, canonical_url=f"{SITE_URL}/about")
+    return render_template("legal.html", site_url=base, legal=about_data, canonical_url=f"{base}/about")
 
 @app.route("/blog/<slug>")
 def page_blog_post(slug):
+    base = get_base_url()
     post = BLOG_POSTS.get(slug)
     if not post:
         return render_seo_page("/")
@@ -320,11 +332,12 @@ def page_blog_post(slug):
         "updated": f'{post["date"]} • {post["read_time"]}',
         "body": post["body"]
     }
-    return render_template("legal.html", site_url=SITE_URL, legal=legal_like, canonical_url=f"{SITE_URL}/blog/{slug}")
+    return render_template("legal.html", site_url=base, legal=legal_like, canonical_url=f"{base}/blog/{slug}")
 
 @app.route("/contact")
 def page_contact():
-    return render_template("contact.html", site_url=SITE_URL, canonical_url=f"{SITE_URL}/contact")
+    base = get_base_url()
+    return render_template("contact.html", site_url=base, canonical_url=f"{base}/contact")
 
 @app.route("/sw.js")
 def service_worker():
@@ -363,34 +376,59 @@ def webmanifest():
 
 @app.route("/robots.txt")
 def robots():
+    base = get_base_url()
     txt = f"""User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: {SITE_URL}/sitemap.xml
+Sitemap: {base}/sitemap.xml
 """
     return Response(txt, mimetype="text/plain")
 
 @app.route("/sitemap.xml")
 def sitemap():
+    base = get_base_url()
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     urls_xml = []
+
+    # 1. All 9 Main & Tool Pages
     for path, meta in SEO_PAGES.items():
-        loc = f"{SITE_URL}{path}" if path != "/" else f"{SITE_URL}/"
+        loc = f"{base}{path}" if path != "/" else f"{base}/"
         urls_xml.append(f"""  <url>
     <loc>{loc}</loc>
     <lastmod>{today}</lastmod>
     <changefreq>daily</changefreq>
     <priority>{meta["priority"]}</priority>
   </url>""")
+
+    # 2. All 3 Blog Guides
     for slug in BLOG_POSTS.keys():
         urls_xml.append(f"""  <url>
-    <loc>{SITE_URL}/blog/{slug}</loc>
+    <loc>{base}/blog/{slug}</loc>
     <lastmod>{today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>""")
-    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls_xml) + "\n</urlset>"
+
+    # 3. Info & Legal Pages (About, Contact, Privacy, Terms, Disclaimer)
+    extra_pages = [
+        ("/about", "0.65", "monthly"),
+        ("/contact", "0.65", "monthly"),
+        ("/privacy-policy", "0.50", "monthly"),
+        ("/terms", "0.50", "monthly"),
+        ("/disclaimer", "0.50", "monthly"),
+    ]
+    for path, prio, freq in extra_pages:
+        urls_xml.append(f"""  <url>
+    <loc>{base}{path}</loc>
+    <lastmod>{today}</lastmod>
+    <changefreq>{freq}</changefreq>
+    <priority>{prio}</priority>
+  </url>""")
+
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n' \
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' \
+          + "\n".join(urls_xml) + "\n</urlset>"
     return Response(xml, mimetype="application/xml")
 
 def extract_media_items(data, mode="Reels"):
