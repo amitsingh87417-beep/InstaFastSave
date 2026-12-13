@@ -21,7 +21,7 @@
   <meta name="twitter:description" content="{{ page.description }}" />
   <meta name="twitter:image" content="{{ site_url }}/static/favicon-512x512.png" />
 
-  <!-- Icon Pack -->
+  <!-- Complete Icon Pack -->
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="48x48" href="/static/favicon-48x48.png" />
@@ -30,7 +30,7 @@
   <link rel="icon" type="image/png" sizes="512x512" href="/static/favicon-512x512.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#03050a" />
+  <meta name="theme-color" content="#05070e" />
 
   <!-- JSON-LD SEO Schema -->
   <script type="application/ld+json">
@@ -48,68 +48,68 @@
 
   <style>
     :root {
-      --bg: #03050a;
-      --card: rgba(12, 16, 28, 0.86);
-      --card-elevated: rgba(18, 24, 42, 0.94);
-      --border: rgba(255, 255, 255, 0.08);
-      --border-hi: rgba(255, 255, 255, 0.18);
+      --bg: #05070e;
+      --surface: rgba(15, 20, 36, 0.78);
+      --card: rgba(11, 15, 29, 0.96);
+      --card-elevated: rgba(17, 23, 42, 0.96);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent-cyan: #06b6d4;
-      --accent-pink: #ec4899;
-      --grad: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 48%, #ec4899 100%);
-      --grad-cta: linear-gradient(135deg, #ec4899 0%, #8b5cf6 52%, #06b6d4 100%);
-      --grad-soft: linear-gradient(135deg, rgba(6, 182, 212, 0.14), rgba(139, 92, 246, 0.14), rgba(236, 72, 153, 0.14));
+      --grad: linear-gradient(135deg, #6366f1 0%, #ec4899 52%, #f97316 100%);
+      --grad-soft: linear-gradient(135deg, rgba(99,102,241,0.18), rgba(236,72,153,0.18), rgba(249,115,22,0.15));
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.55;
       overflow-x: hidden;
+      position: relative;
     }
 
-    /* Ambient Aurora Mesh Background */
-    .aurora {
+    /* Original Signature Background Grid & Glow */
+    .bg-grid {
       position: fixed;
       inset: 0;
       z-index: -2;
-      pointer-events: none;
-      background:
-        radial-gradient(650px circle at 12% 8%, rgba(6, 182, 212, 0.18), transparent 55%),
-        radial-gradient(600px circle at 88% 12%, rgba(236, 72, 153, 0.2), transparent 55%),
-        radial-gradient(700px circle at 50% 90%, rgba(139, 92, 246, 0.15), transparent 60%);
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(ellipse at 50% 20%, black 35%, transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 20%, black 35%, transparent 82%);
     }
 
-    .dot-pattern {
+    .bg-glow {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-      background-size: 26px 26px;
-      mask-image: radial-gradient(ellipse at 50% 25%, black 35%, transparent 80%);
-      -webkit-mask-image: radial-gradient(ellipse at 50% 25%, black 35%, transparent 80%);
+      background:
+        radial-gradient(600px circle at 15% 10%, rgba(99, 102, 241, 0.24), transparent 55%),
+        radial-gradient(550px circle at 85% 18%, rgba(236, 72, 153, 0.24), transparent 55%),
+        radial-gradient(500px circle at 50% 85%, rgba(249, 115, 22, 0.16), transparent 60%);
     }
 
-    /* Sticky Glass Header */
+    /* Sticky Header */
     header {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(3, 5, 10, 0.84);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(5, 7, 14, 0.88);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-wrap {
-      max-width: 1080px;
+      max-width: 1100px;
       margin: 0 auto;
       padding: 11px 16px;
       display: flex;
@@ -129,7 +129,7 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      box-shadow: 0 0 20px rgba(236, 72, 153, 0.45);
+      box-shadow: 0 0 18px rgba(236, 72, 153, 0.48);
     }
 
     .brand-name {
@@ -158,15 +158,15 @@
     .header-actions { display: flex; align-items: center; gap: 8px; }
 
     .lang-btn {
-      background: rgba(255, 255, 255, 0.07);
-      color: #fff;
-      border: 1px solid var(--border-hi);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border: 1px solid var(--border-strong);
       border-radius: 999px;
       padding: 6px 12px;
       font-size: 0.76rem;
       font-weight: 800;
       cursor: pointer;
-      transition: background 0.2s;
+      white-space: nowrap;
     }
     .lang-btn:hover { background: rgba(255, 255, 255, 0.16); }
 
@@ -180,40 +180,44 @@
       font-size: 0.76rem;
       font-weight: 800;
       cursor: pointer;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 4px 14px rgba(236, 72, 153, 0.38);
     }
 
     .live-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       padding: 5px 11px;
       border-radius: 999px;
       font-size: 0.74rem;
       font-weight: 700;
-      color: #34d399;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      white-space: nowrap;
     }
 
     .pulse-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #34d399;
+      background: #4ade80;
       animation: pulse 1.8s infinite;
     }
 
     @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
-      70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+      70% { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
     }
 
     .menu-btn {
       display: none;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.09);
       color: #fff;
-      border: 1px solid var(--border-hi);
+      border: 1px solid var(--border-strong);
       border-radius: 10px;
       width: 34px;
       height: 34px;
@@ -224,37 +228,54 @@
       justify-content: center;
     }
 
-    /* Main Container */
-    main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 22px 14px 64px;
+    /* SVG Icon Helper */
+    .ico {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .ico-lg {
+      width: 21px;
+      height: 21px;
+    }
+    .ico-sm {
+      width: 14px;
+      height: 14px;
     }
 
-    section { scroll-margin-top: 74px; }
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 14px 64px;
+    }
+
+    section { scroll-margin-top: 76px; }
 
     /* Hero */
     .hero {
       text-align: center;
       margin-bottom: 18px;
+      padding-top: 4px;
     }
 
-    .hero-badge {
+    .hero-tag {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 5px 14px;
       border-radius: 999px;
       background: var(--grad-soft);
-      border: 1px solid rgba(6, 182, 212, 0.35);
-      color: #cffafe;
-      font-size: 0.75rem;
+      border: 1px solid rgba(236, 72, 153, 0.38);
+      color: #fbcfe8;
+      font-size: 0.76rem;
       font-weight: 700;
       margin-bottom: 10px;
     }
 
     .hero h1 {
-      font-size: clamp(1.68rem, 4.8vw, 2.95rem);
+      font-size: clamp(1.68rem, 4.8vw, 3rem);
       font-weight: 900;
       line-height: 1.22;
       letter-spacing: -0.7px;
@@ -270,48 +291,50 @@
 
     .hero p {
       color: var(--muted);
-      font-size: clamp(0.88rem, 2vw, 1rem);
-      max-width: 580px;
+      font-size: clamp(0.88rem, 2vw, 1.02rem);
+      max-width: 600px;
       margin: 0 auto;
     }
 
-    /* Glowing Studio Card */
-    .studio-frame {
+    /* Tool Card Shell (Original Signature Gradient Border) */
+    .tool-shell {
       position: relative;
-      border-radius: 26px;
+      border-radius: 25px;
       padding: 1.5px;
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.65), rgba(139, 92, 246, 0.55), rgba(236, 72, 153, 0.7));
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7), 0 0 42px rgba(139, 92, 246, 0.18);
+      background: linear-gradient(135deg, rgba(99,102,241,0.62), rgba(236,72,153,0.68), rgba(249,115,22,0.58));
+      box-shadow: 0 26px 68px rgba(0, 0, 0, 0.65), 0 0 42px rgba(236, 72, 153, 0.18);
     }
 
-    .studio-card {
+    .tool-card {
       background: var(--card);
-      border-radius: 24.5px;
+      border-radius: 23.5px;
       padding: 18px;
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
     }
 
-    /* Sleek Single-Row Pill Switcher */
+    /* Single-Row Sleek Tab Switcher with Custom Vector Icons */
     .tabs {
       display: flex;
       align-items: center;
       gap: 7px;
       overflow-x: auto;
-      padding: 3px;
+      padding: 4px;
       margin-bottom: 14px;
-      background: rgba(3, 5, 10, 0.65);
+      background: rgba(5, 7, 14, 0.72);
       border: 1px solid var(--border);
       border-radius: 16px;
       scrollbar-width: none;
       -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
     }
     .tabs::-webkit-scrollbar { display: none; }
 
     .tab-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: 7px;
       background: transparent;
       color: var(--muted);
       border: none;
@@ -326,17 +349,17 @@
     }
 
     .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.07);
       color: #fff;
-      background: rgba(255, 255, 255, 0.06);
     }
 
     .tab-btn.active {
       background: var(--grad);
       color: #fff;
-      box-shadow: 0 4px 16px rgba(236, 72, 153, 0.4);
+      box-shadow: 0 6px 20px rgba(236, 72, 153, 0.42);
     }
 
-    /* Input Bar + Action CTA */
+    /* Input + Download CTA */
     .input-row {
       display: flex;
       gap: 10px;
@@ -347,16 +370,16 @@
       flex: 1;
       display: flex;
       align-items: center;
-      background: #04060c;
-      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      background: #060811;
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
       border-radius: 15px;
       padding: 4px 6px 4px 14px;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: all 0.2s ease;
     }
 
     .input-wrap:focus-within {
-      border-color: var(--accent-cyan);
-      box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.16);
+      border-color: #ec4899;
+      box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.18);
     }
 
     .input-wrap input {
@@ -373,22 +396,24 @@
     .input-wrap input::placeholder { color: #64748b; }
 
     .paste-btn {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.09);
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 11px;
-      padding: 8px 14px;
+      padding: 8px 13px;
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       transition: background 0.2s;
       white-space: nowrap;
     }
-    .paste-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .paste-btn:hover { background: rgba(255, 255, 255, 0.18); }
 
     .download-btn {
-      background: var(--grad-cta);
-      background-size: 160% 160%;
+      background: var(--grad);
       color: #fff;
       border: none;
       border-radius: 15px;
@@ -401,13 +426,13 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 10px 28px rgba(236, 72, 153, 0.42);
+      box-shadow: 0 12px 28px rgba(236, 72, 153, 0.44);
       transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
       white-space: nowrap;
     }
     .download-btn:hover {
       transform: translateY(-1px);
-      box-shadow: 0 14px 34px rgba(236, 72, 153, 0.58);
+      box-shadow: 0 16px 34px rgba(236, 72, 153, 0.58);
     }
     .download-btn:disabled {
       opacity: 0.65;
@@ -418,29 +443,29 @@
     /* Progress & Status */
     .progress-wrap {
       display: none;
-      margin-top: 14px;
-      background: rgba(255, 255, 255, 0.08);
+      margin-top: 13px;
+      background: rgba(255,255,255,0.08);
       border-radius: 999px;
       height: 5px;
       overflow: hidden;
     }
     .progress-bar {
       height: 100%;
-      width: 40%;
+      width: 38%;
       background: var(--grad);
       border-radius: 999px;
-      animation: slideLoad 1s infinite ease-in-out;
+      animation: indeterminate 1.1s infinite ease-in-out;
     }
-    @keyframes slideLoad {
+    @keyframes indeterminate {
       0% { transform: translateX(-100%); }
-      100% { transform: translateX(280%); }
+      100% { transform: translateX(300%); }
     }
 
     .status-box {
       display: none;
       margin-top: 14px;
       padding: 12px 14px;
-      border-radius: 14px;
+      border-radius: 13px;
       font-size: 0.9rem;
       font-weight: 600;
       text-align: center;
@@ -450,31 +475,31 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      background: rgba(6, 182, 212, 0.12);
-      border: 1px solid rgba(6, 182, 212, 0.35);
-      color: #a5f3fc;
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(99, 102, 241, 0.42);
+      color: #c7d2fe;
     }
     .status-box.error {
       display: block;
-      background: rgba(244, 63, 94, 0.14);
-      border: 1px solid rgba(244, 63, 94, 0.42);
-      color: #fda4af;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.42);
+      color: #fca5a5;
     }
 
     .spinner {
       width: 18px;
       height: 18px;
       border: 2.5px solid rgba(255, 255, 255, 0.25);
-      border-top-color: #22d3ee;
+      border-top-color: #fff;
       border-radius: 50%;
       animation: spin 0.7s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Auto-Scroll Target & Pro Result Card */
+    /* Auto-Scroll Target & Framed Preview Card */
     .results-header {
       display: none;
-      margin-top: 18px;
+      margin-top: 16px;
       padding-top: 14px;
       border-top: 1px solid var(--border);
       align-items: center;
@@ -483,22 +508,25 @@
     }
     .results-header strong {
       font-size: 0.95rem;
-      color: #34d399;
-      display: flex;
+      color: #4ade80;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
     }
     .btn-another {
-      background: rgba(255, 255, 255, 0.09);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255,255,255,0.09);
       color: #fff;
-      border: 1px solid var(--border-hi);
+      border: 1px solid var(--border-strong);
       border-radius: 999px;
       padding: 6px 13px;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-another:hover { background: rgba(255, 255, 255, 0.18); }
+    .btn-another:hover { background: rgba(255,255,255,0.18); }
 
     .results-grid {
       margin-top: 12px;
@@ -509,17 +537,17 @@
 
     .media-card {
       background: var(--card-elevated);
-      border: 1px solid rgba(6, 182, 212, 0.3);
+      border: 1px solid rgba(236, 72, 153, 0.32);
       border-radius: 20px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
-      animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.52);
+      animation: popIn 0.28s ease-out;
     }
 
     @keyframes popIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -529,7 +557,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at 50% 35%, rgba(6, 182, 212, 0.16), rgba(236, 72, 153, 0.1) 65%, transparent 100%);
+      background: radial-gradient(circle at 50% 35%, rgba(99, 102, 241, 0.18), rgba(236, 72, 153, 0.1) 65%, transparent 100%);
     }
 
     .media-preview img,
@@ -548,7 +576,7 @@
       position: absolute;
       top: 22px;
       left: 22px;
-      background: rgba(3, 5, 10, 0.82);
+      background: rgba(5, 7, 14, 0.84);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #fff;
       font-size: 0.72rem;
@@ -571,7 +599,7 @@
       justify-content: center;
       gap: 8px;
       text-decoration: none;
-      background: var(--grad-cta);
+      background: var(--grad);
       color: #fff;
       font-weight: 800;
       font-size: 0.98rem;
@@ -582,7 +610,7 @@
     }
     .btn-save:hover {
       transform: translateY(-1px);
-      box-shadow: 0 12px 28px rgba(236, 72, 153, 0.58);
+      box-shadow: 0 12px 28px rgba(236, 72, 153, 0.56);
     }
 
     .sub-actions {
@@ -597,7 +625,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
       text-decoration: none;
       font-weight: 700;
       font-size: 0.77rem;
@@ -608,9 +636,9 @@
     }
 
     .btn-thumb {
-      background: rgba(6, 182, 212, 0.14);
-      color: #a5f3fc;
-      border: 1px solid rgba(6, 182, 212, 0.32);
+      background: rgba(236, 72, 153, 0.15);
+      color: #fbcfe8;
+      border: 1px solid rgba(236, 72, 153, 0.35);
     }
 
     .btn-direct,
@@ -633,15 +661,19 @@
     }
 
     .share-btn {
-      background: rgba(6, 182, 212, 0.14);
-      color: #a5f3fc;
-      border: 1px solid rgba(6, 182, 212, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(99, 102, 241, 0.16);
+      color: #c7d2fe;
+      border: 1px solid rgba(99, 102, 241, 0.4);
       border-radius: 999px;
       padding: 4px 11px;
       font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
     }
+    .share-btn:hover { background: rgba(99, 102, 241, 0.3); color: #fff; }
 
     .trust-badges {
       margin-top: 12px;
@@ -654,6 +686,9 @@
       font-weight: 600;
     }
     .trust-badges span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
       padding: 4px 10px;
@@ -678,7 +713,7 @@
     .history-clear {
       background: none;
       border: none;
-      color: #fb7185;
+      color: #f43f5e;
       font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
@@ -706,7 +741,7 @@
       gap: 10px;
     }
     .stat-box {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 15px;
       padding: 12px 8px;
@@ -739,7 +774,7 @@
       gap: 14px;
     }
     .bento-card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 18px;
@@ -750,19 +785,20 @@
     }
     .bento-card:hover {
       transform: translateY(-3px);
-      border-color: rgba(6, 182, 212, 0.45);
+      border-color: rgba(236, 72, 153, 0.45);
     }
     .bento-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
       background: var(--grad-soft);
-      border: 1px solid rgba(6, 182, 212, 0.3);
+      border: 1px solid rgba(236, 72, 153, 0.34);
+      color: #fbcfe8;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
-      margin-bottom: 10px;
+      font-weight: 900;
+      margin-bottom: 11px;
     }
     .bento-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 5px; color: #fff; }
     .bento-card p { font-size: 0.86rem; color: var(--muted); }
@@ -775,7 +811,7 @@
       margin: 0 auto;
     }
     details {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 15px;
       padding: 14px 18px;
@@ -784,7 +820,7 @@
     details p { margin-top: 9px; font-size: 0.88rem; color: var(--muted); }
 
     .review-card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 18px;
@@ -811,7 +847,7 @@
     .review-card p { font-size: 0.86rem; color: #cbd5e1; line-height: 1.55; }
 
     .blog-card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 18px;
@@ -832,11 +868,11 @@
       padding: 3px 10px;
       border-radius: 999px;
       background: var(--grad-soft);
-      color: #a5f3fc;
+      color: #fbcfe8;
     }
     .blog-card h3 { font-size: 1rem; font-weight: 800; color: #fff; line-height: 1.35; }
     .blog-card p { font-size: 0.84rem; color: var(--muted); }
-    .blog-more { font-size: 0.8rem; font-weight: 800; color: #22d3ee; }
+    .blog-more { font-size: 0.8rem; font-weight: 800; color: #ec4899; }
 
     /* Footer */
     footer {
@@ -845,7 +881,7 @@
       text-align: center;
       color: var(--muted);
       font-size: 0.84rem;
-      background: rgba(3, 5, 10, 0.9);
+      background: rgba(5, 7, 14, 0.86);
     }
     .footer-grid {
       max-width: 960px;
@@ -870,7 +906,7 @@
       margin-bottom: 7px;
       transition: color 0.2s;
     }
-    .footer-col a:hover { color: #22d3ee; }
+    .footer-col a:hover { color: #ec4899; }
 
     .scroll-top-btn {
       position: fixed;
@@ -880,16 +916,14 @@
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      border: 1px solid var(--border-hi);
-      background: rgba(12, 16, 28, 0.94);
+      border: 1px solid var(--border-strong);
+      background: rgba(15, 20, 36, 0.94);
       color: #fff;
-      font-size: 1.05rem;
-      font-weight: 900;
       cursor: pointer;
       display: none;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
     }
     .scroll-top-btn:hover { background: var(--grad); border-color: transparent; }
 
@@ -901,9 +935,9 @@
       left: 0;
       right: 0;
       z-index: 90;
-      background: rgba(5, 8, 16, 0.98);
+      background: rgba(7, 10, 20, 0.98);
       backdrop-filter: blur(22px);
-      border-bottom: 1px solid var(--border-hi);
+      border-bottom: 1px solid var(--border-strong);
       padding: 16px 18px 20px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
     }
@@ -964,7 +998,7 @@
       .brand-name { font-size: 1.12rem; }
       .install-btn { display: none !important; }
       .menu-btn { display: inline-flex; }
-      .studio-card { padding: 14px; }
+      .tool-card { padding: 14px; }
       .input-row { flex-direction: column; gap: 9px; }
       .download-btn { width: 100%; min-height: 48px; }
       .stats-strip { grid-template-columns: repeat(2, 1fr); }
@@ -984,8 +1018,104 @@
   {% endif %}
 </head>
 <body>
-  <div class="aurora"></div>
-  <div class="dot-pattern"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <!-- Reusable Crisp SVG Sprite Definitions -->
+  <svg width="0" height="0" style="position:absolute;visibility:hidden;" aria-hidden="true">
+    <defs>
+      <!-- Reels Icon -->
+      <symbol id="ico-reels" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="3" width="20" height="18" rx="4"/>
+        <path d="M2 8.5h20"/><path d="m7.5 3 3 5.5"/><path d="m14.5 3 3 5.5"/>
+        <polygon points="10 11.5 16 14.5 10 17.5 10 11.5" fill="currentColor" stroke="none"/>
+      </symbol>
+      <!-- Story Ring Icon -->
+      <symbol id="ico-story" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9" stroke-dasharray="4 2.5"/>
+        <circle cx="12" cy="12" r="5.5"/>
+        <circle cx="12" cy="12" r="1.8" fill="currentColor"/>
+      </symbol>
+      <!-- HD DP Icon -->
+      <symbol id="ico-dp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>
+        <path d="M18.5 3.5v4"/><path d="M16.5 5.5h4"/>
+      </symbol>
+      <!-- Audio MP3 Waveform Icon -->
+      <symbol id="ico-audio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l11-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="17" cy="16" r="3"/>
+      </symbol>
+      <!-- Video HD Icon -->
+      <symbol id="ico-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="5" width="15" height="14" rx="3"/>
+        <path d="m17 10 5-3v10l-5-3v-4Z"/>
+      </symbol>
+      <!-- Photo HD Icon -->
+      <symbol id="ico-photo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="3"/>
+        <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"/>
+        <path d="m21 15-5-5L5 21"/>
+      </symbol>
+      <!-- Carousel Multi-Slide Icon -->
+      <symbol id="ico-carousel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="6" width="14" height="14" rx="3"/>
+        <path d="M8 3h10a3 3 0 0 1 3 3v10"/>
+      </symbol>
+      <!-- Highlights Sparkle Icon -->
+      <symbol id="ico-highlights" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/>
+      </symbol>
+      <!-- Download Arrow Icon -->
+      <symbol id="ico-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/>
+      </symbol>
+      <!-- Clipboard Paste Icon -->
+      <symbol id="ico-paste" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="8" y="2" width="8" height="4" rx="1"/>
+        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+      </symbol>
+      <!-- Bolt / Fast Icon -->
+      <symbol id="ico-bolt" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+      </symbol>
+      <!-- Shield / Lock Icon -->
+      <symbol id="ico-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="m9 12 2 2 4-4"/>
+      </symbol>
+      <!-- Share Icon -->
+      <symbol id="ico-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+        <path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/>
+      </symbol>
+      <!-- Refresh / New Link Icon -->
+      <symbol id="ico-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/>
+        <path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/>
+      </symbol>
+      <!-- Copy Icon -->
+      <symbol id="ico-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="13" height="13" rx="2"/>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+      </symbol>
+      <!-- External Link Icon -->
+      <symbol id="ico-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+      </symbol>
+      <!-- Check Circle Icon -->
+      <symbol id="ico-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>
+      </symbol>
+      <!-- Arrow Up Icon -->
+      <symbol id="ico-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>
+      </symbol>
+    </defs>
+  </svg>
 
   <header>
     <div class="nav-wrap">
@@ -1002,7 +1132,9 @@
       </nav>
       <div class="header-actions">
         <button type="button" class="lang-btn" id="langToggle" title="Switch Language">हिंदी</button>
-        <button type="button" class="install-btn" id="installAppBtn">📲 Install App</button>
+        <button type="button" class="install-btn" id="installAppBtn">
+          <svg class="ico-sm"><use href="#ico-download"/></svg> Install App
+        </button>
         <span class="live-pill"><span class="pulse-dot"></span> Online</span>
         <button type="button" class="menu-btn" id="menuBtn" aria-label="Open Menu">⋮</button>
       </div>
@@ -1012,16 +1144,16 @@
   <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
     <div class="drawer-title">All Instagram Tools</div>
     <div class="drawer-grid">
-      <a href="/reels-downloader" class="drawer-link">🎬 Reels HD</a>
-      <a href="/story-saver" class="drawer-link">⭕ Story Saver</a>
-      <a href="/hd-dp-downloader" class="drawer-link">👤 HD DP</a>
-      <a href="/audio-mp3" class="drawer-link">🎵 Audio MP3</a>
-      <a href="/video-downloader" class="drawer-link">📹 Video HD</a>
-      <a href="/photo-downloader" class="drawer-link">🖼️ Photo HD</a>
-      <a href="/carousel-downloader" class="drawer-link">📚 Carousel</a>
-      <a href="/highlights-downloader" class="drawer-link">✨ Highlights</a>
+      <a href="/reels-downloader" class="drawer-link"><svg class="ico"><use href="#ico-reels"/></svg> Reels HD</a>
+      <a href="/story-saver" class="drawer-link"><svg class="ico"><use href="#ico-story"/></svg> Story Saver</a>
+      <a href="/hd-dp-downloader" class="drawer-link"><svg class="ico"><use href="#ico-dp"/></svg> HD DP</a>
+      <a href="/audio-mp3" class="drawer-link"><svg class="ico"><use href="#ico-audio"/></svg> Audio MP3</a>
+      <a href="/video-downloader" class="drawer-link"><svg class="ico"><use href="#ico-video"/></svg> Video HD</a>
+      <a href="/photo-downloader" class="drawer-link"><svg class="ico"><use href="#ico-photo"/></svg> Photo HD</a>
+      <a href="/carousel-downloader" class="drawer-link"><svg class="ico"><use href="#ico-carousel"/></svg> Carousel</a>
+      <a href="/highlights-downloader" class="drawer-link"><svg class="ico"><use href="#ico-highlights"/></svg> Highlights</a>
     </div>
-    <button type="button" class="drawer-install-btn" id="drawerInstallBtn">📲 Install InstaFastSave App</button>
+    <button type="button" class="drawer-install-btn" id="drawerInstallBtn">Install InstaFastSave App</button>
     <div class="drawer-footer-links">
       <a href="/about">About Us</a>
       <a href="/contact">Contact / Report</a>
@@ -1032,7 +1164,10 @@
 
   <main>
     <section class="hero">
-      <div class="hero-badge">⚡ 100% Free • Full HD 1080p • No Watermark</div>
+      <div class="hero-tag">
+        <svg class="ico-sm"><use href="#ico-bolt"/></svg>
+        <span id="heroTagText">100% Free • Full HD 1080p • No Watermark</span>
+      </div>
       <h1>{{ page.h1_top }}<span>{{ page.h1_grad }}</span><br />{{ page.h1_bottom }}</h1>
       <p>{{ page.subtitle }}</p>
     </section>
@@ -1040,17 +1175,33 @@
     <!-- ADSTERRA TOP BANNER SLOT -->
     <div class="ad-slot" id="ad-top"></div>
 
-    <div class="studio-frame">
-      <section class="studio-card" aria-label="Instagram Downloader Tool">
+    <div class="tool-shell">
+      <section class="tool-card" aria-label="Instagram Downloader Tool">
         <div class="tabs" id="modeTabs">
-          <button class="tab-btn {{ 'active' if page.mode == 'Reels' else '' }}" data-mode="Reels">🎬 Reels</button>
-          <button class="tab-btn {{ 'active' if page.mode == 'Story' else '' }}" data-mode="Story">⭕ Story</button>
-          <button class="tab-btn {{ 'active' if page.mode == 'DP' else '' }}" data-mode="DP">👤 HD DP</button>
-          <button class="tab-btn {{ 'active' if page.mode == 'Audio' else '' }}" data-mode="Audio">🎵 Audio MP3</button>
-          <button class="tab-btn {{ 'active' if page.mode == 'Video' else '' }}" data-mode="Video">📹 Video</button>
-          <button class="tab-btn {{ 'active' if page.mode == 'Photo' else '' }}" data-mode="Photo">🖼️ Photo</button>
-          <button class="tab-btn {{ 'active' if page.mode == 'Carousel' else '' }}" data-mode="Carousel">📚 Carousel</button>
-          <button class="tab-btn {{ 'active' if page.mode == 'Highlights' else '' }}" data-mode="Highlights">✨ Highlights</button>
+          <button class="tab-btn {{ 'active' if page.mode == 'Reels' else '' }}" data-mode="Reels">
+            <svg class="ico"><use href="#ico-reels"/></svg> Reels
+          </button>
+          <button class="tab-btn {{ 'active' if page.mode == 'Story' else '' }}" data-mode="Story">
+            <svg class="ico"><use href="#ico-story"/></svg> Story
+          </button>
+          <button class="tab-btn {{ 'active' if page.mode == 'DP' else '' }}" data-mode="DP">
+            <svg class="ico"><use href="#ico-dp"/></svg> HD DP
+          </button>
+          <button class="tab-btn {{ 'active' if page.mode == 'Audio' else '' }}" data-mode="Audio">
+            <svg class="ico"><use href="#ico-audio"/></svg> Audio MP3
+          </button>
+          <button class="tab-btn {{ 'active' if page.mode == 'Video' else '' }}" data-mode="Video">
+            <svg class="ico"><use href="#ico-video"/></svg> Video
+          </button>
+          <button class="tab-btn {{ 'active' if page.mode == 'Photo' else '' }}" data-mode="Photo">
+            <svg class="ico"><use href="#ico-photo"/></svg> Photo
+          </button>
+          <button class="tab-btn {{ 'active' if page.mode == 'Carousel' else '' }}" data-mode="Carousel">
+            <svg class="ico"><use href="#ico-carousel"/></svg> Carousel
+          </button>
+          <button class="tab-btn {{ 'active' if page.mode == 'Highlights' else '' }}" data-mode="Highlights">
+            <svg class="ico"><use href="#ico-highlights"/></svg> Highlights
+          </button>
         </div>
 
         <div class="input-row">
@@ -1062,11 +1213,14 @@
               autocomplete="off"
               aria-label="Instagram URL or Username"
             />
-            <button type="button" class="paste-btn" id="pasteBtn">Paste</button>
+            <button type="button" class="paste-btn" id="pasteBtn">
+              <svg class="ico-sm"><use href="#ico-paste"/></svg>
+              <span>Paste</span>
+            </button>
           </div>
           <button type="button" class="download-btn" id="downloadBtn">
-            <span>Download HD</span>
-            <span>⬇</span>
+            <svg class="ico"><use href="#ico-download"/></svg>
+            <span id="dlBtnText">Download HD</span>
           </button>
         </div>
 
@@ -1075,30 +1229,38 @@
 
         <!-- Auto-Scroll Target Area -->
         <div class="results-header" id="resultsHeader">
-          <strong id="resultsCount">✅ Ready to Download</strong>
-          <button type="button" class="btn-another" id="downloadAnotherBtn">🔄 New Link</button>
+          <strong>
+            <svg class="ico"><use href="#ico-check"/></svg>
+            <span id="resultsCount">Ready to Download</span>
+          </strong>
+          <button type="button" class="btn-another" id="downloadAnotherBtn">
+            <svg class="ico-sm"><use href="#ico-refresh"/></svg> New Link
+          </button>
         </div>
         <div class="results-grid" id="resultsGrid"></div>
 
         <div class="hint-bar">
           <span id="modeHint">Paste any public Instagram link to download in Full HD.</span>
           <span style="display:flex;align-items:center;gap:8px;">
-            <span id="noLoginText">🔒 No Login Needed</span>
-            <button type="button" class="share-btn" id="shareSiteBtn">📤 Share</button>
+            <span id="noLoginText" style="display:inline-flex;align-items:center;gap:4px;">
+              <svg class="ico-sm"><use href="#ico-shield"/></svg> No Login Needed
+            </span>
+            <button type="button" class="share-btn" id="shareSiteBtn">
+              <svg class="ico-sm"><use href="#ico-share"/></svg> Share
+            </button>
           </span>
         </div>
 
         <div class="trust-badges">
-          <span>🕵️ 100% Anonymous</span>
-          <span>✓ No Login</span>
-          <span>⚡ Ultra-Fast</span>
-          <span>★ Free Forever</span>
-          <span>📱 Any Device</span>
+          <span><svg class="ico-sm"><use href="#ico-shield"/></svg> 100% Anonymous</span>
+          <span><svg class="ico-sm"><use href="#ico-check"/></svg> No Login</span>
+          <span><svg class="ico-sm"><use href="#ico-bolt"/></svg> Ultra-Fast</span>
+          <span><svg class="ico-sm"><use href="#ico-highlights"/></svg> Free Forever</span>
         </div>
 
         <div class="history-wrap" id="historyWrap">
           <div class="history-head">
-            <span>🕒 Recent Links</span>
+            <span>Recent Links</span>
             <button type="button" class="history-clear" id="clearHistoryBtn">Clear</button>
           </div>
           <div class="history-list" id="historyList"></div>
@@ -1120,32 +1282,32 @@
       <h2 class="section-title">Dedicated Instagram Tools</h2>
       <div class="bento-grid">
         <a href="/reels-downloader" class="bento-card">
-          <div class="bento-icon">🎬</div>
+          <div class="bento-icon"><svg class="ico-lg"><use href="#ico-reels"/></svg></div>
           <h3>Reels Downloader HD</h3>
           <p>Download Instagram Reels with crystal-clear sound in original MP4 quality without watermarks.</p>
         </a>
         <a href="/story-saver" class="bento-card">
-          <div class="bento-icon">⭕</div>
+          <div class="bento-icon"><svg class="ico-lg"><use href="#ico-story"/></svg></div>
           <h3>Anonymous Story Saver</h3>
           <p>Save public Instagram Stories anonymously by pasting the link or entering @username.</p>
         </a>
         <a href="/hd-dp-downloader" class="bento-card">
-          <div class="bento-icon">👤</div>
+          <div class="bento-icon"><svg class="ico-lg"><use href="#ico-dp"/></svg></div>
           <h3>HD Profile Picture (DP)</h3>
           <p>View and download any public Instagram profile picture in full HD resolution with one tap.</p>
         </a>
         <a href="/audio-mp3" class="bento-card">
-          <div class="bento-icon">🎵</div>
+          <div class="bento-icon"><svg class="ico-lg"><use href="#ico-audio"/></svg></div>
           <h3>Reels Audio (MP3)</h3>
           <p>Extract trending Instagram Reels music and audio tracks directly as MP3 files.</p>
         </a>
         <a href="/carousel-downloader" class="bento-card">
-          <div class="bento-icon">📚</div>
+          <div class="bento-icon"><svg class="ico-lg"><use href="#ico-carousel"/></svg></div>
           <h3>Photos &amp; Carousels</h3>
           <p>Save single high-res Instagram photos or every slide from multi-photo Carousel posts at once.</p>
         </a>
         <a href="/highlights-downloader" class="bento-card">
-          <div class="bento-icon">✨</div>
+          <div class="bento-icon"><svg class="ico-lg"><use href="#ico-highlights"/></svg></div>
           <h3>Highlights &amp; Videos</h3>
           <p>Download Instagram Highlights and full-length videos smoothly on Android, iPhone, PC &amp; Laptop.</p>
         </a>
@@ -1156,17 +1318,17 @@
       <h2 class="section-title">How to Download in 3 Easy Steps</h2>
       <div class="bento-grid">
         <div class="bento-card">
-          <div class="bento-icon">1️⃣</div>
+          <div class="bento-icon">01</div>
           <h3>Copy Instagram Link</h3>
           <p>Open Instagram, tap the Share or three-dot menu on any Reel, Video, Photo, or Story, and tap <strong>Copy Link</strong>.</p>
         </div>
         <div class="bento-card">
-          <div class="bento-icon">2️⃣</div>
+          <div class="bento-icon">02</div>
           <h3>Paste on InstaFastSave</h3>
           <p>Choose your tab above, tap the <strong>Paste</strong> button, and click <strong>Download HD</strong>.</p>
         </div>
         <div class="bento-card">
-          <div class="bento-icon">3️⃣</div>
+          <div class="bento-icon">03</div>
           <h3>Save to Gallery / PC</h3>
           <p>Your HD preview appears in seconds — tap <strong>Download HD</strong> to save it directly to your device.</p>
         </div>
@@ -1195,17 +1357,17 @@
       <h2 class="section-title">How People Use InstaFastSave</h2>
       <div class="bento-grid">
         <div class="bento-card">
-          <div class="bento-icon">🕵️</div>
+          <div class="bento-icon"><svg class="ico-lg"><use href="#ico-shield"/></svg></div>
           <h3>Browse Anonymously</h3>
           <p>Watch public Instagram Stories and Highlights without showing up in anyone's viewer list or logging in.</p>
         </div>
         <div class="bento-card">
-          <div class="bento-icon">⏳</div>
+          <div class="bento-icon"><svg class="ico-lg"><use href="#ico-story"/></svg></div>
           <h3>Save Before 24h Expiry</h3>
           <p>Stories vanish after 24 hours. Download the moments, tutorials, and reels you want to keep forever in HD.</p>
         </div>
         <div class="bento-card">
-          <div class="bento-icon">🎬</div>
+          <div class="bento-icon"><svg class="ico-lg"><use href="#ico-reels"/></svg></div>
           <h3>Creator &amp; Editor Toolkit</h3>
           <p>Grab clean watermark-free Reels, HD cover thumbnails, and trending MP3 audio tracks for inspiration and archiving.</p>
         </div>
@@ -1282,12 +1444,12 @@
       <h2 class="section-title">Explore Our Other Free Platforms</h2>
       <div class="bento-grid">
         <a href="https://sarkari-jobs-fast.onrender.com/" target="_blank" rel="noopener noreferrer" class="bento-card">
-          <div class="bento-icon">🏛️</div>
+          <div class="bento-icon"><svg class="ico-lg"><use href="#ico-ext"/></svg></div>
           <h3>Sarkari Jobs Fast ↗</h3>
           <p>Latest Government Jobs, Admit Cards, Daily Current Affairs, Free Mock Tests &amp; Typing Practice Portal.</p>
         </a>
         <a href="https://growglobalsocial.vercel.app/" target="_blank" rel="noopener noreferrer" class="bento-card">
-          <div class="bento-icon">🚀</div>
+          <div class="bento-icon"><svg class="ico-lg"><use href="#ico-bolt"/></svg></div>
           <h3>Grow Global Social ↗</h3>
           <p>Free social media growth tools, hashtags, and creator utilities to boost your Instagram &amp; online reach.</p>
         </a>
@@ -1330,7 +1492,9 @@
     </p>
   </footer>
 
-  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">↑</button>
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">
+    <svg class="ico"><use href="#ico-up"/></svg>
+  </button>
 
   <!-- ADSTERRA SOCIAL BAR SLOT -->
 
@@ -1338,6 +1502,7 @@
     let currentMode = "{{ page.mode }}";
     const urlInput = document.getElementById("urlInput");
     const pasteBtn = document.getElementById("pasteBtn");
+    const pasteBtnLabel = pasteBtn.querySelector("span");
     const downloadBtn = document.getElementById("downloadBtn");
     const statusBox = document.getElementById("statusBox");
     const resultsGrid = document.getElementById("resultsGrid");
@@ -1395,7 +1560,7 @@
           chip.title = link;
           chip.addEventListener("click", () => {
             urlInput.value = link;
-            pasteBtn.textContent = "Clear";
+            pasteBtnLabel.textContent = "Clear";
             fetchMedia();
           });
           historyList.appendChild(chip);
@@ -1421,7 +1586,7 @@
     pasteBtn.addEventListener("click", async () => {
       if (urlInput.value.trim()) {
         urlInput.value = "";
-        pasteBtn.textContent = currentLang === "hi" ? "पेस्ट करें" : "Paste";
+        pasteBtnLabel.textContent = currentLang === "hi" ? "पेस्ट करें" : "Paste";
         urlInput.focus();
         return;
       }
@@ -1429,7 +1594,7 @@
         const text = await navigator.clipboard.readText();
         if (text) {
           urlInput.value = text.trim();
-          pasteBtn.textContent = "Clear";
+          pasteBtnLabel.textContent = "Clear";
         }
       } catch {
         urlInput.focus();
@@ -1437,7 +1602,7 @@
     });
 
     urlInput.addEventListener("input", () => {
-      pasteBtn.textContent = urlInput.value.trim() ? "Clear" : (currentLang === "hi" ? "पेस्ट करें" : "Paste");
+      pasteBtnLabel.textContent = urlInput.value.trim() ? "Clear" : (currentLang === "hi" ? "पेस्ट करें" : "Paste");
     });
 
     urlInput.addEventListener("keydown", (e) => {
@@ -1481,7 +1646,7 @@
         if (resultsHeader) {
           resultsHeader.style.display = "flex";
           const rc = document.getElementById("resultsCount");
-          if (rc) rc.textContent = `✅ ${data.media.length} HD File${data.media.length > 1 ? "s" : ""} Ready`;
+          if (rc) rc.textContent = `${data.media.length} HD File${data.media.length > 1 ? "s" : ""} Ready`;
         }
 
         data.media.forEach((item, idx) => {
@@ -1503,11 +1668,14 @@
               <span class="media-badge">${item.label || "HD Media"}</span>
             </div>
             <div class="media-actions">
-              <a class="btn-save" href="${proxyUrl}" download>⬇ Download ${item.type === "audio" ? "MP3" : "HD"}</a>
+              <a class="btn-save" href="${proxyUrl}" download>
+                <svg class="ico"><use href="#ico-download"/></svg>
+                <span>Download ${item.type === "audio" ? "MP3" : "HD"}</span>
+              </a>
               <div class="sub-actions">
-                ${item.thumb ? `<a class="btn-thumb" href="/api/proxy-download?url=${encodeURIComponent(item.thumb)}&type=photo" download>🖼️ Thumb</a>` : ""}
-                <a class="btn-direct" href="${item.url}" target="_blank" rel="noopener noreferrer">Open ↗</a>
-                <button type="button" class="btn-copy-url" data-url="${item.url}">📋 Copy</button>
+                ${item.thumb ? `<a class="btn-thumb" href="/api/proxy-download?url=${encodeURIComponent(item.thumb)}&type=photo" download><svg class="ico-sm"><use href="#ico-photo"/></svg> Thumb</a>` : ""}
+                <a class="btn-direct" href="${item.url}" target="_blank" rel="noopener noreferrer"><svg class="ico-sm"><use href="#ico-ext"/></svg> Open</a>
+                <button type="button" class="btn-copy-url" data-url="${item.url}"><svg class="ico-sm"><use href="#ico-copy"/></svg> Copy</button>
               </div>
             </div>
           `;
@@ -1518,8 +1686,8 @@
           btn.addEventListener("click", async () => {
             try {
               await navigator.clipboard.writeText(btn.dataset.url);
-              btn.textContent = "✅ Copied";
-              setTimeout(() => { btn.textContent = "📋 Copy"; }, 1800);
+              btn.innerHTML = '<svg class="ico-sm"><use href="#ico-check"/></svg> Copied';
+              setTimeout(() => { btn.innerHTML = '<svg class="ico-sm"><use href="#ico-copy"/></svg> Copy'; }, 1800);
             } catch {}
           });
         });
@@ -1588,8 +1756,8 @@
         } else {
           try {
             await navigator.clipboard.writeText(window.location.href);
-            shareSiteBtn.textContent = "✅ Copied!";
-            setTimeout(() => { shareSiteBtn.textContent = "📤 Share"; }, 2000);
+            shareSiteBtn.innerHTML = '<svg class="ico-sm"><use href="#ico-check"/></svg> Copied!';
+            setTimeout(() => { shareSiteBtn.innerHTML = '<svg class="ico-sm"><use href="#ico-share"/></svg> Share'; }, 2000);
           } catch {}
         }
       });
@@ -1602,21 +1770,18 @@
     function applyLang(lang) {
       currentLang = lang;
       localStorage.setItem("ifs_lang", lang);
-      const dlSpan = downloadBtn.querySelector("span");
-      const noLogin = document.getElementById("noLoginText");
-      const heroBadge = document.querySelector(".hero-badge");
+      const dlText = document.getElementById("dlBtnText");
+      const heroTagText = document.getElementById("heroTagText");
       if (lang === "hi") {
         langToggle.textContent = "EN";
-        if (dlSpan) dlSpan.textContent = "डाउनलोड HD";
-        if (!urlInput.value.trim()) pasteBtn.textContent = "पेस्ट करें";
-        if (noLogin) noLogin.textContent = "🔒 लॉगिन की ज़रूरत नहीं";
-        if (heroBadge) heroBadge.textContent = "⚡ 100% फ्री • फुल HD 1080p • बिना वॉटरमार्क";
+        if (dlText) dlText.textContent = "डाउनलोड HD";
+        if (!urlInput.value.trim()) pasteBtnLabel.textContent = "पेस्ट करें";
+        if (heroTagText) heroTagText.textContent = "100% फ्री • फुल HD 1080p • बिना वॉटरमार्क";
       } else {
         langToggle.textContent = "हिंदी";
-        if (dlSpan) dlSpan.textContent = "Download HD";
-        if (!urlInput.value.trim()) pasteBtn.textContent = "Paste";
-        if (noLogin) noLogin.textContent = "🔒 No Login Needed";
-        if (heroBadge) heroBadge.textContent = "⚡ 100% Free • Full HD 1080p • No Watermark";
+        if (dlText) dlText.textContent = "Download HD";
+        if (!urlInput.value.trim()) pasteBtnLabel.textContent = "Paste";
+        if (heroTagText) heroTagText.textContent = "100% Free • Full HD 1080p • No Watermark";
       }
     }
 
@@ -1662,7 +1827,7 @@
     if (downloadAnotherBtn) {
       downloadAnotherBtn.addEventListener("click", () => {
         urlInput.value = "";
-        pasteBtn.textContent = currentLang === "hi" ? "पेस्ट करें" : "Paste";
+        pasteBtnLabel.textContent = currentLang === "hi" ? "पेस्ट करें" : "Paste";
         resultsGrid.innerHTML = "";
         const rh = document.getElementById("resultsHeader");
         if (rh) rh.style.display = "none";
