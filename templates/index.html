@@ -1,325 +1,922 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>InstaFastSave — Ultra-Fast Instagram Reels, Video, Story, DP & Audio Downloader HD</title>
+  <meta name="description" content="InstaFastSave is the fastest free online Instagram Downloader. Download Instagram Reels, Videos, Photos, Stories, HD Profile DP, Carousel, Highlights & MP3 Audio in Full HD without login." />
+  <meta name="keywords" content="InstaFastSave, Instagram Downloader, Instagram Reels Downloader, Instagram Story Saver, Instagram HD DP Downloader, Instagram Audio MP3, Free IG Video Downloader" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="{{ site_url }}/" />
 
-  <!-- ================= GOOGLE FAST RANK SEO ================= -->
-  <title>InstaFlux Pro - Instagram Reels, Story, DP, Audio & Video Downloader HD</title>
-  <meta name="description" content="Download Instagram Reels, Stories, HD Profile DP, Reels Audio MP3, Videos, Photos, and Carousels for free on Mobile, PC, and Laptop." />
-  <meta name="keywords" content="Instagram downloader, Instagram reels download, Instagram story saver, Instagram DP download HD, Instagram reels audio MP3, InstaFlux Pro" />
-  <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#09090b" />
-
-  <meta property="og:title" content="InstaFlux Pro - All-in-One Instagram Downloader" />
-  <meta property="og:description" content="Save Instagram Reels, Stories, HD DP, Audio MP3, Videos & Photos in Original Quality." />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="InstaFastSave" />
+  <meta property="og:title" content="InstaFastSave — Ultra-Fast HD Instagram Downloader" />
+  <meta property="og:description" content="Download Instagram Reels, Videos, Photos, Stories, HD DP, Carousel & MP3 Audio in Full HD for free on Mobile, PC & Laptop." />
+  <meta property="og:url" content="{{ site_url }}/" />
+  <meta property="og:image" content="{{ site_url }}/static/favicon-512x512.png" />
 
-  <!-- Custom Embedded SVG Icon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='100%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%23f59e0b'/%3E%3Cstop offset='50%25' stop-color='%23ec4899'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 16v22m0 0l-9-9m9 9l9-9M18 46h28' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="InstaFastSave — Instagram Reels & Video Downloader HD" />
+  <meta name="twitter:description" content="Fast, free HD Instagram Downloader for Reels, Videos, Photos, Stories, DP & Audio." />
+  <meta name="twitter:image" content="{{ site_url }}/static/favicon-512x512.png" />
 
+  <!-- Complete Icon Pack -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/static/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/static/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/favicon-192x192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/static/favicon-512x512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#05070e" />
+
+  <!-- JSON-LD SEO Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "InstaFlux Pro",
+    "name": "InstaFastSave",
+    "url": "{{ site_url }}/",
     "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "All",
+    "operatingSystem": "Android, iOS, Windows, macOS, Linux",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "description": "Free online tool to download Instagram Reels, Stories, HD Profile DP, Audio MP3, Videos, and Photos."
+    "description": "Ultra-fast free online Instagram Downloader for Reels, Videos, Photos, Stories, HD DP, Carousel, Highlights & MP3 Audio."
   }
   </script>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-
   <style>
+    :root {
+      --bg: #05070e;
+      --surface: rgba(15, 20, 36, 0.72);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --grad: linear-gradient(135deg, #6366f1 0%, #ec4899 52%, #f97316 100%);
+      --grad-soft: linear-gradient(135deg, rgba(99,102,241,0.18), rgba(236,72,153,0.18), rgba(249,115,22,0.15));
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
     body {
-      background: radial-gradient(circle at top center, #1e1b4b 0%, #09090b 55%);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
     }
-    .glass {
-      background: rgba(24, 24, 27, 0.72);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(ellipse at 50% 20%, black 30%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 20%, black 30%, transparent 80%);
     }
-    .insta-gradient {
-      background: linear-gradient(135deg, #f59e0b 0%, #ec4899 50%, #6366f1 100%);
+
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(600px circle at 15% 10%, rgba(99, 102, 241, 0.22), transparent 55%),
+        radial-gradient(550px circle at 85% 18%, rgba(236, 72, 153, 0.22), transparent 55%),
+        radial-gradient(500px circle at 50% 85%, rgba(249, 115, 22, 0.14), transparent 60%);
     }
-    .insta-text {
-      background: linear-gradient(135deg, #fbbf24 0%, #f472b6 50%, #818cf8 100%);
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(5, 7, 14, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      box-shadow: 0 0 20px rgba(236, 72, 153, 0.45);
+    }
+
+    .brand-name {
+      font-size: 1.28rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: #fff;
+    }
+
+    .brand-name span {
+      background: var(--grad);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .tab-active {
-      background: linear-gradient(135deg, #ec4899 0%, #6366f1 100%);
-      color: #ffffff;
-      box-shadow: 0 4px 15px rgba(236, 72, 153, 0.35);
+
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      white-space: nowrap;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+    }
+
+    main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 36px 16px 64px;
+    }
+
+    .hero { text-align: center; margin-bottom: 28px; }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--grad-soft);
+      border: 1px solid rgba(236, 72, 153, 0.35);
+      color: #fbcfe8;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5.2vw, 3.3rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: clamp(0.95rem, 2vw, 1.08rem);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .tool-shell {
+      position: relative;
+      border-radius: 26px;
+      padding: 1.5px;
+      background: linear-gradient(135deg, rgba(99,102,241,0.55), rgba(236,72,153,0.6), rgba(249,115,22,0.5));
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6), 0 0 40px rgba(236, 72, 153, 0.16);
+    }
+
+    .tool-card {
+      background: rgba(11, 15, 29, 0.94);
+      border-radius: 24.5px;
+      padding: 24px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 8px;
+      border-radius: 13px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff;
+      border-color: var(--border-strong);
+    }
+
+    .tab-btn.active {
+      background: var(--grad);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 22px rgba(236, 72, 153, 0.38);
+      transform: translateY(-1px);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .input-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: #060811;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 15px;
+      padding: 5px 6px 5px 15px;
+      transition: all 0.2s ease;
+    }
+
+    .input-wrap:focus-within {
+      border-color: #ec4899;
+      box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.18);
+    }
+
+    .input-wrap input {
+      flex: 1;
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 1rem;
+      padding: 12px 8px 12px 0;
+    }
+
+    .input-wrap input::placeholder { color: #64748b; }
+
+    .paste-btn {
+      background: rgba(255, 255, 255, 0.09);
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .paste-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .download-btn {
+      background: var(--grad);
+      color: #fff;
+      border: none;
+      border-radius: 15px;
+      padding: 0 28px;
+      min-height: 54px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 12px 28px rgba(236, 72, 153, 0.42);
+      transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+      white-space: nowrap;
+    }
+
+    .download-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 34px rgba(236, 72, 153, 0.55);
+    }
+
+    .download-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .hint-bar {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .stats-strip {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: rgba(15, 20, 36, 0.62);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 0.98rem;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .stat-box span {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .status-box {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .status-box.loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(99, 102, 241, 0.42);
+      color: #c7d2fe;
+    }
+
+    .status-box.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.42);
+      color: #fca5a5;
+    }
+
+    .spinner {
+      width: 19px;
+      height: 19px;
+      border: 2.5px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .results-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 16px;
+    }
+
+    .media-card {
+      background: #080b15;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .media-preview {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #03050a;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .media-preview img,
+    .media-preview video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .media-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(5, 7, 14, 0.78);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      font-size: 0.73rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .media-actions {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-save {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--grad);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 11px 14px;
+      border-radius: 11px;
+    }
+
+    .btn-direct {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .ad-slot {
+      margin: 22px auto;
+      text-align: center;
+      min-height: 8px;
+    }
+
+    .section { margin-top: 52px; }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.38rem, 3.2vw, 1.95rem);
+      font-weight: 900;
+      letter-spacing: -0.4px;
+      margin-bottom: 22px;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 15px;
+    }
+
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(236, 72, 153, 0.45);
+    }
+
+    .bento-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--grad-soft);
+      border: 1px solid rgba(236, 72, 153, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+
+    .bento-card h3 {
+      font-size: 1.04rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .bento-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 15px 18px;
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.96rem;
+      color: #fff;
+    }
+
+    details p {
+      margin-top: 10px;
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      background: rgba(5, 7, 14, 0.7);
+    }
+
+    footer a {
+      color: #cbd5e1;
+      text-decoration: none;
+      margin: 0 9px;
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .tool-card { padding: 16px; }
+      .tabs { grid-template-columns: repeat(2, 1fr); gap: 7px; }
+      .tab-btn { padding: 9px 6px; font-size: 0.82rem; }
+      .input-row { flex-direction: column; }
+      .download-btn { width: 100%; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
-
-  <!-- ================= ADSTERRA HEAD SCRIPT (POPUNDER) ================= -->
-  <!-- Yahan apna Adsterra Popunder <script> paste karein -->
 </head>
-<body class="text-zinc-100 min-h-screen flex flex-col selection:bg-pink-500 selection:text-white">
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-50 glass border-b border-zinc-800/80">
-    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl insta-gradient flex items-center justify-center shadow-lg shadow-pink-500/20">
-          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14" />
-          </svg>
-        </div>
-        <span class="text-xl font-extrabold tracking-tight">InstaFlux <span class="insta-text">Pro</span></span>
+  <header>
+    <div class="nav-wrap">
+      <a href="/" class="brand">
+        <img src="/static/favicon-96x96.png" alt="InstaFastSave Logo" width="38" height="38" />
+        <span class="brand-name">Insta<span>FastSave</span></span>
       </a>
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-300">
-        <a href="#downloader" class="hover:text-white transition">Downloader</a>
-        <a href="#features" class="hover:text-white transition">Features</a>
-        <a href="#howto" class="hover:text-white transition">How to Use</a>
-        <a href="#faq" class="hover:text-white transition">FAQ</a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#features">Features</a>
+        <a href="#how-to">How to Use</a>
+        <a href="#faq">FAQ</a>
       </nav>
-      <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-        Direct Server Live
-      </span>
+      <span class="live-pill"><span class="pulse-dot"></span> Server Online</span>
     </div>
   </header>
 
-  <!-- ================= ADSTERRA TOP BANNER SLOT ================= -->
-  <div class="max-w-4xl mx-auto w-full px-4 mt-5">
-    <div id="adsterra-top-banner" class="w-full min-h-[70px] rounded-xl border border-dashed border-zinc-700/80 bg-zinc-900/50 flex items-center justify-center text-xs text-zinc-500">
-      <!-- Apna Adsterra Top Banner Code yahan paste karein -->
-      Adsterra Top Banner Ad Space
-    </div>
-  </div>
+  <main>
+    <section class="hero">
+      <div class="hero-tag">⚡ 100% Free • Full HD 1080p • No Watermark</div>
+      <h1>Instagram <span>All-in-One</span><br />Fast Downloader</h1>
+      <p>Download Instagram Reels, Stories, HD Profile DP, Audio MP3, Videos, Photos &amp; Carousels in original quality on Mobile, PC &amp; Laptop.</p>
+    </section>
 
-  <!-- Main Downloader Hero -->
-  <main id="downloader" class="flex-grow max-w-4xl mx-auto w-full px-4 py-8 md:py-12">
-    <div class="text-center mb-8">
-      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-3">
-        Instagram <span class="insta-text">All-in-One</span> Downloader
-      </h1>
-      <p class="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto">
-        Reels, Stories, HD Profile DP, Audio MP3, Videos, Photos & Carousels — sab kuch ek hi jagah se 100% Free download karein.
-      </p>
-    </div>
+    <!-- ADSTERRA TOP BANNER SLOT -->
+    <div class="ad-slot" id="ad-top"></div>
 
-    <!-- All 7 Service Tabs -->
-    <div class="flex flex-wrap justify-center gap-2 mb-6" id="serviceTabs">
-      <button data-mode="Reels" class="tab-btn tab-active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">🎬 Reels</button>
-      <button data-mode="Story" class="tab-btn glass px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-zinc-300 hover:text-white transition">⭕ Story</button>
-      <button data-mode="DP" class="tab-btn glass px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-zinc-300 hover:text-white transition">👤 HD DP</button>
-      <button data-mode="Audio" class="tab-btn glass px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-zinc-300 hover:text-white transition">🎵 Audio MP3</button>
-      <button data-mode="Video" class="tab-btn glass px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-zinc-300 hover:text-white transition">📹 Video</button>
-      <button data-mode="Photo" class="tab-btn glass px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-zinc-300 hover:text-white transition">🖼️ Photo</button>
-      <button data-mode="Carousel" class="tab-btn glass px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-zinc-300 hover:text-white transition">📚 Carousel</button>
-    </div>
+    <div class="tool-shell">
+      <section class="tool-card" aria-label="Instagram Downloader Tool">
+        <div class="tabs" id="modeTabs">
+          <button class="tab-btn active" data-mode="Reels">🎬 Reels</button>
+          <button class="tab-btn" data-mode="Story">⭕ Story</button>
+          <button class="tab-btn" data-mode="DP">👤 HD DP</button>
+          <button class="tab-btn" data-mode="Audio">🎵 Audio MP3</button>
+          <button class="tab-btn" data-mode="Video">📹 Video</button>
+          <button class="tab-btn" data-mode="Photo">🖼️ Photo</button>
+          <button class="tab-btn" data-mode="Carousel">📚 Carousel</button>
+          <button class="tab-btn" data-mode="Highlights">✨ Highlights</button>
+        </div>
 
-    <!-- Input Box Card -->
-    <div class="glass rounded-2xl p-4 sm:p-6 shadow-2xl shadow-indigo-500/10">
-      <form id="downloadForm" class="flex flex-col sm:flex-row gap-3">
-        <div class="relative flex-grow">
-          <input
-            type="text"
-            id="instaUrl"
-            required
-            placeholder="Paste Instagram Reels link here..."
-            class="w-full bg-zinc-950/90 border border-zinc-700 focus:border-pink-500 focus:ring-2 focus:ring-pink-500/30 rounded-xl pl-4 pr-20 py-3.5 text-sm sm:text-base text-white placeholder-zinc-500 outline-none transition"
-          />
-          <button
-            type="button"
-            id="pasteBtn"
-            class="absolute right-2 top-1/2 -translate-y-1/2 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold px-3 py-1.5 rounded-lg transition"
-          >
-            Paste
+        <div class="input-row">
+          <div class="input-wrap">
+            <input
+              type="text"
+              id="urlInput"
+              placeholder="Paste Instagram Reels link here..."
+              autocomplete="off"
+              aria-label="Instagram URL or Username"
+            />
+            <button type="button" class="paste-btn" id="pasteBtn">Paste</button>
+          </div>
+          <button type="button" class="download-btn" id="downloadBtn">
+            <span>Download HD</span>
+            <span>⬇</span>
           </button>
         </div>
-        <button
-          type="submit"
-          id="submitBtn"
-          class="insta-gradient hover:opacity-95 active:scale-[0.99] text-white font-bold px-7 py-3.5 rounded-xl shadow-lg shadow-pink-500/25 transition flex items-center justify-center gap-2 whitespace-nowrap"
-        >
-          <span>Download</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
-          </svg>
-        </button>
-      </form>
 
-      <!-- Loader -->
-      <div id="loader" class="hidden mt-6 text-center py-6">
-        <div class="inline-block w-9 h-9 border-4 border-pink-500/30 border-t-pink-500 rounded-full animate-spin"></div>
-        <p class="text-sm text-zinc-400 mt-3">Server se HD media fetch ho raha hai...</p>
-      </div>
+        <div class="hint-bar">
+          <span id="modeHint">Paste any public Instagram Reel link to download in Full HD MP4.</span>
+          <span>🔒 No Login Needed</span>
+        </div>
 
-      <!-- Error Alert -->
-      <div id="errorBox" class="hidden mt-5 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm text-center"></div>
-
-      <!-- Results Grid -->
-      <div id="resultContainer" class="hidden mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        <div class="status-box" id="statusBox"></div>
+        <div class="results-grid" id="resultsGrid"></div>
+      </section>
     </div>
 
-    <!-- ================= ADSTERRA NATIVE BANNER SLOT ================= -->
-    <div class="mt-8">
-      <div id="adsterra-native-banner" class="w-full min-h-[120px] rounded-2xl border border-dashed border-zinc-700/80 bg-zinc-900/50 flex items-center justify-center text-xs text-zinc-500">
-        <!-- Apna Adsterra Native Banner Code yahan paste karein -->
-        Adsterra Native Banner Ad Space (High CPM)
-      </div>
+    <div class="stats-strip">
+      <div class="stat-box"><strong>1080p / 4K</strong><span>Original HD Quality</span></div>
+      <div class="stat-box"><strong>Instant</strong><span>High-Speed Servers</span></div>
+      <div class="stat-box"><strong>All Devices</strong><span>Mobile, PC &amp; Laptop</span></div>
+      <div class="stat-box"><strong>100% Free</strong><span>No App Required</span></div>
     </div>
 
-    <!-- Features Section -->
-    <section id="features" class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div class="glass p-5 rounded-2xl">
-        <div class="text-2xl mb-2">⚡</div>
-        <h2 class="font-bold text-lg mb-1">Direct Server Download</h2>
-        <p class="text-sm text-zinc-400">Apne khud ke backend server se direct aur fast download, bina kisi third-party limit ke.</p>
-      </div>
-      <div class="glass p-5 rounded-2xl">
-        <div class="text-2xl mb-2">🎧</div>
-        <h2 class="font-bold text-lg mb-1">HD DP & Reels Audio</h2>
-        <p class="text-sm text-zinc-400">Sirf username dalkar kisi ki bhi HD Profile Photo aur Reels ka MP3 Audio save karein.</p>
-      </div>
-      <div class="glass p-5 rounded-2xl">
-        <div class="text-2xl mb-2">📱</div>
-        <h2 class="font-bold text-lg mb-1">Mobile & PC Ready</h2>
-        <p class="text-sm text-zinc-400">Android, iPhone, Laptop aur Desktop sabhi screens par smooth dark-mode experience.</p>
+    <!-- ADSTERRA MIDDLE / NATIVE BANNER SLOT -->
+    <div class="ad-slot" id="ad-middle"></div>
+
+    <section class="section" id="features">
+      <h2 class="section-title">Everything You Need in One Tool</h2>
+      <div class="bento-grid">
+        <div class="bento-card">
+          <div class="bento-icon">🎬</div>
+          <h3>Reels &amp; HD Videos</h3>
+          <p>Download Instagram Reels and videos with crystal-clear sound in original MP4 quality without watermarks.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">⭕</div>
+          <h3>Stories &amp; Highlights</h3>
+          <p>Save public Instagram Stories and Highlights anonymously by pasting the link or entering @username.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">👤</div>
+          <h3>HD Profile Picture (DP)</h3>
+          <p>View and download any public Instagram profile picture in full HD resolution with one tap.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">🎵</div>
+          <h3>Reels Audio (MP3)</h3>
+          <p>Extract trending Instagram Reels music and audio tracks directly as MP3 files.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">📚</div>
+          <h3>Photos &amp; Carousels</h3>
+          <p>Save single high-res Instagram photos or every slide from multi-photo Carousel posts at once.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">📱</div>
+          <h3>Mobile &amp; Desktop Ready</h3>
+          <p>Designed to run smoothly on Android, iPhone, Windows PC, Mac, and Laptops directly in Chrome or Safari.</p>
+        </div>
       </div>
     </section>
 
-    <!-- How to Use -->
-    <section id="howto" class="mt-12 glass p-6 sm:p-8 rounded-2xl">
-      <h2 class="text-xl sm:text-2xl font-bold mb-4">Kaise Use Karein?</h2>
-      <ol class="space-y-3 text-sm sm:text-base text-zinc-300 list-decimal list-inside">
-        <li>Upar diye gaye tabs mein se apni service chunein (<strong>Reels, Story, HD DP, Audio, Photo</strong>).</li>
-        <li>Instagram link paste karein (<strong>Story</strong> aur <strong>HD DP</strong> ke liye aap direct <code>@username</code> bhi likh sakte hain).</li>
-        <li><strong>Download</strong> button dabayein aur apni file direct device mein save kar lein.</li>
-      </ol>
+    <section class="section" id="how-to">
+      <h2 class="section-title">How to Download in 3 Easy Steps</h2>
+      <div class="bento-grid">
+        <div class="bento-card">
+          <div class="bento-icon">1️⃣</div>
+          <h3>Copy Instagram Link</h3>
+          <p>Open Instagram, tap the Share or three-dot menu on any Reel, Video, Photo, or Story, and tap <strong>Copy Link</strong>.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">2️⃣</div>
+          <h3>Paste on InstaFastSave</h3>
+          <p>Choose your tab above, tap the <strong>Paste</strong> button, and click <strong>Download HD</strong>.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">3️⃣</div>
+          <h3>Save to Gallery / PC</h3>
+          <p>Your HD preview appears in seconds — tap <strong>Download HD</strong> to save it directly to your device.</p>
+        </div>
+      </div>
     </section>
 
-    <!-- FAQ -->
-    <section id="faq" class="mt-10 space-y-3">
-      <h2 class="text-xl sm:text-2xl font-bold mb-4">Frequently Asked Questions</h2>
-      <details class="glass rounded-xl p-4 cursor-pointer">
-        <summary class="font-semibold text-sm sm:text-base">Kya HD DP ke liye pura link chahiye?</summary>
-        <p class="text-sm text-zinc-400 mt-2">Nahi, aap sirf username (jaise <code>virat.kohli</code>) ya profile link dono dal sakte hain.</p>
-      </details>
-      <details class="glass rounded-xl p-4 cursor-pointer">
-        <summary class="font-semibold text-sm sm:text-base">Kya Private account ki Story download hogi?</summary>
-        <p class="text-sm text-zinc-400 mt-2">Sirf Public accounts ya un accounts ki stories download hongi jinhe backend account follow karta hai.</p>
-      </details>
+    <section class="section" id="faq">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>Is InstaFastSave 100% free?</summary>
+          <p>Yes! InstaFastSave is completely free to use with no signup, no watermark, and no Instagram login required.</p>
+        </details>
+        <details>
+          <summary>Does it work on Android, iPhone, PC, and Laptop?</summary>
+          <p>Yes, InstaFastSave works smoothly in any modern browser on Android, iOS, Windows, and macOS.</p>
+        </details>
+        <details>
+          <summary>Can I download from private Instagram accounts?</summary>
+          <p>No. For user privacy, only public Instagram Reels, Stories, Photos, and Videos can be downloaded.</p>
+        </details>
+      </div>
     </section>
   </main>
 
-  <footer class="border-t border-zinc-800/80 py-6 text-center text-xs sm:text-sm text-zinc-500">
-    <p>&copy; 2026 <strong>InstaFlux Pro</strong>. Not affiliated with Instagram or Meta.</p>
+  <footer>
+    <p><strong>InstaFastSave</strong> &copy; 2026 &bull; Ultra-Fast HD Instagram Downloader</p>
+    <p style="margin-top:8px;">
+      <a href="/sitemap.xml">Sitemap</a>
+      <a href="/robots.txt">Robots.txt</a>
+    </p>
+    <p style="margin-top:8px; font-size:0.78rem; opacity:0.7;">
+      InstaFastSave is an independent tool and is not affiliated with Instagram or Meta.
+    </p>
   </footer>
 
-  <!-- Frontend JS -->
+  <!-- ADSTERRA SOCIAL BAR SLOT -->
+
   <script>
-    const tabs = document.querySelectorAll(".tab-btn");
-    const urlInput = document.getElementById("instaUrl");
+    let currentMode = "Reels";
+    const urlInput = document.getElementById("urlInput");
     const pasteBtn = document.getElementById("pasteBtn");
-    const form = document.getElementById("downloadForm");
-    const loader = document.getElementById("loader");
-    const errorBox = document.getElementById("errorBox");
-    const resultContainer = document.getElementById("resultContainer");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const statusBox = document.getElementById("statusBox");
+    const resultsGrid = document.getElementById("resultsGrid");
+    const modeHint = document.getElementById("modeHint");
 
-    let activeMode = "Reels";
-
-    const placeholders = {
-      Reels: "Paste Instagram Reels link here...",
-      Story: "Paste Story link or enter @username...",
-      DP: "Enter @username or Instagram profile link...",
-      Audio: "Paste Instagram Reel/Video link for MP3 Audio...",
-      Video: "Paste Instagram Video link here...",
-      Photo: "Paste Instagram Photo link here...",
-      Carousel: "Paste Instagram Carousel post link here..."
+    const hints = {
+      Reels: "Paste any public Instagram Reel link to download in Full HD MP4.",
+      Story: "Paste a Story link or enter a public @username to save Stories.",
+      DP: "Enter a public @username or profile link to download HD Profile DP.",
+      Audio: "Paste an Instagram Reel link to extract and save Audio (MP3).",
+      Video: "Paste any Instagram Video post link for instant HD download.",
+      Photo: "Paste any Instagram Photo link to save in original HD quality.",
+      Carousel: "Paste a Carousel post link to download all photos & videos.",
+      Highlights: "Paste a Highlights link or public @username to fetch media."
     };
 
-    tabs.forEach(btn => {
+    document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        tabs.forEach(t => {
-          t.classList.remove("tab-active");
-          t.classList.add("glass", "text-zinc-300");
-        });
-        btn.classList.add("tab-active");
-        btn.classList.remove("glass", "text-zinc-300");
-        activeMode = btn.dataset.mode;
-        urlInput.placeholder = placeholders[activeMode] || "Paste Instagram link...";
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentMode = btn.dataset.mode;
+        modeHint.textContent = hints[currentMode] || hints.Reels;
+        urlInput.placeholder = (currentMode === "Story" || currentMode === "DP")
+          ? `Enter @username or paste Instagram ${currentMode} link...`
+          : `Paste Instagram ${currentMode} link here...`;
       });
     });
 
     pasteBtn.addEventListener("click", async () => {
+      if (urlInput.value.trim()) {
+        urlInput.value = "";
+        pasteBtn.textContent = "Paste";
+        urlInput.focus();
+        return;
+      }
       try {
         const text = await navigator.clipboard.readText();
-        if (text) urlInput.value = text;
+        if (text) {
+          urlInput.value = text.trim();
+          pasteBtn.textContent = "Clear";
+        }
       } catch {
-        alert("Clipboard permission denied. Please paste manually.");
+        urlInput.focus();
       }
     });
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const url = urlInput.value.trim();
-      if (!url) return;
+    urlInput.addEventListener("input", () => {
+      pasteBtn.textContent = urlInput.value.trim() ? "Clear" : "Paste";
+    });
 
-      errorBox.classList.add("hidden");
-      resultContainer.classList.add("hidden");
-      resultContainer.innerHTML = "";
-      loader.classList.remove("hidden");
+    urlInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") fetchMedia();
+    });
+
+    downloadBtn.addEventListener("click", fetchMedia);
+
+    async function fetchMedia() {
+      const url = urlInput.value.trim();
+      if (!url) {
+        showError("Please paste an Instagram link or @username first.");
+        return;
+      }
+
+      resultsGrid.innerHTML = "";
+      statusBox.className = "status-box loading";
+      statusBox.innerHTML = '<span class="spinner"></span> Fetching HD media from Instagram...';
+      downloadBtn.disabled = true;
 
       try {
         const res = await fetch("/api/download", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ url, type: activeMode })
+          body: JSON.stringify({ url, type: currentMode })
         });
         const data = await res.json();
-        loader.classList.add("hidden");
 
-        if (!res.ok || !data.success) {
-          errorBox.textContent = data.error || "Download failed. Please check your input.";
-          errorBox.classList.remove("hidden");
+        if (!res.ok || !data.success || !data.media || !data.media.length) {
+          showError(data.error || "Media not found. Make sure the account is Public and the link is valid.");
           return;
         }
 
-        data.media.forEach((item, index) => {
-          const proxyUrl = `/api/proxy-download?url=${encodeURIComponent(item.url)}&type=${encodeURIComponent(item.type)}`;
-          const btnText = item.type === "audio" ? "⬇ Save Audio (MP3)" : "⬇ Save to Device";
+        statusBox.className = "status-box";
+        statusBox.innerHTML = "";
+
+        data.media.forEach((item, idx) => {
           const card = document.createElement("div");
-          card.className = "bg-zinc-900/90 border border-zinc-800 rounded-xl overflow-hidden flex flex-col";
+          card.className = "media-card";
+          const proxyUrl = `/api/proxy-download?url=${encodeURIComponent(item.url)}&type=${encodeURIComponent(item.type)}`;
+          let previewHtml = "";
+          if (item.type === "photo") {
+            previewHtml = `<img src="${item.url}" alt="Instagram Photo ${idx + 1}" loading="lazy" />`;
+          } else if (item.thumb) {
+            previewHtml = `<img src="${item.thumb}" alt="Instagram Video Preview ${idx + 1}" loading="lazy" />`;
+          } else {
+            previewHtml = `<video src="${item.url}" controls playsinline preload="metadata"></video>`;
+          }
+
           card.innerHTML = `
-            <div class="aspect-video bg-zinc-950 flex items-center justify-center overflow-hidden relative">
-              ${item.thumb
-                ? `<img src="${item.thumb}" alt="Media preview" class="w-full h-full object-cover" />`
-                : `<span class="text-zinc-500 text-xs">HD Media #${index + 1}</span>`
-              }
-              <span class="absolute top-2 right-2 bg-black/75 text-[11px] px-2 py-0.5 rounded-md uppercase font-bold text-pink-400">
-                ${item.label || item.type}
-              </span>
+            <div class="media-preview">
+              ${previewHtml}
+              <span class="media-badge">${item.label || "HD Media"}</span>
             </div>
-            <div class="p-3.5 flex gap-2">
-              <a href="${proxyUrl}" class="flex-grow text-center insta-gradient text-white text-sm font-bold py-2.5 rounded-lg hover:opacity-90 transition">
-                ${btnText}
-              </a>
-              <a href="${item.url}" target="_blank" rel="noopener" class="px-3 py-2.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-sm rounded-lg transition" title="Open Direct Link">
-                ↗
-              </a>
+            <div class="media-actions">
+              <a class="btn-save" href="${proxyUrl}" download>⬇ Download ${item.type === "audio" ? "MP3" : "HD"}</a>
+              <a class="btn-direct" href="${item.url}" target="_blank" rel="noopener noreferrer">Open Direct Link ↗</a>
             </div>
           `;
-          resultContainer.appendChild(card);
+          resultsGrid.appendChild(card);
         });
-
-        resultContainer.classList.remove("hidden");
       } catch (err) {
-        loader.classList.add("hidden");
-        errorBox.textContent = "Network error! Server se connect nahi ho paya.";
-        errorBox.classList.remove("hidden");
+        showError("Network error! Please check your connection and try again.");
+      } finally {
+        downloadBtn.disabled = false;
       }
-    });
-  </script>
+    }
 
-  <!-- ================= ADSTERRA SOCIAL BAR SCRIPT ================= -->
-  <!-- Yahan apna Adsterra Social Bar <script> paste karein -->
+    function showError(msg) {
+      statusBox.className = "status-box error";
+      statusBox.textContent = msg;
+    }
+  </script>
 </body>
 </html>
