@@ -1,0 +1,33 @@
+{
+  "name": "InstaFastSave - Instagram Reels, Video, Photo & Story Downloader",
+  "short_name": "InstaFastSave",
+  "description": "Free, fast HD Instagram Reels, Videos, Photos, Stories, IGTV, Carousel & Audio Downloader.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090b12",
+  "theme_color": "#e1306c",
+  "icons": [
+    {
+      "src": "/static/favicon-48x48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/static/favicon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "/static/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
