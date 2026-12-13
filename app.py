@@ -236,6 +236,92 @@ def page_disclaimer():
     return render_template("legal.html", site_url=SITE_URL, legal=LEGAL_PAGES["/disclaimer"], canonical_url=f"{SITE_URL}/disclaimer")
 
 
+BLOG_POSTS = {
+    "watch-instagram-stories-anonymously": {
+        "title": "How to Watch Instagram Stories Anonymously Without Being Seen (2027) — InstaFastSave",
+        "heading": "How to Watch Instagram Stories Anonymously Without Being Seen",
+        "date": "December 2026",
+        "read_time": "3 min read",
+        "tag": "Story Guide",
+        "summary": "Learn the safest way to view and save public Instagram Stories in HD without appearing in the viewer list or logging into your account.",
+        "body": """
+        <p>When you view someone's Instagram Story inside the official app, your username is immediately added to their viewer list. If you want to browse public Stories privately—whether for content research, brand tracking, or privacy—<strong>InstaFastSave</strong> makes it effortless.</p>
+        <h3>Step 1: Get the Public @Username</h3>
+        <p>You don't even need to open their Story on Instagram. Just note the public account's <strong>@username</strong> (or copy their profile link).</p>
+        <h3>Step 2: Use the Story Saver Tab</h3>
+        <p>Open <a href="/story-saver" style="color:#ec4899;">InstaFastSave Story Saver</a>, type the username, and tap <strong>Download HD</strong>.</p>
+        <h3>Step 3: View &amp; Save Before 24 Hours</h3>
+        <p>Instagram Stories disappear after 24 hours. With InstaFastSave, you can view them anonymously and save any photo or video directly to your phone or PC in original HD quality.</p>
+        <h3>Is It Really Anonymous?</h3>
+        <p>Yes. Because you never log in to Instagram on our website, your personal account is never connected to the request and never appears in viewer stats.</p>
+        """
+    },
+    "download-instagram-reels-without-watermark": {
+        "title": "How to Download Instagram Reels in 1080p HD Without Watermark (2027) — InstaFastSave",
+        "heading": "How to Download Instagram Reels in 1080p HD Without Watermark",
+        "date": "December 2026",
+        "read_time": "2 min read",
+        "tag": "Reels Guide",
+        "summary": "Save crisp 1080p MP4 Instagram Reels with original audio and zero Instagram watermark on Android, iPhone, and PC.",
+        "body": """
+        <p>Downloading a Reel directly from the Instagram app often adds a moving Instagram logo and username watermark, or lowers the video quality. Here is how to save clean, original-quality MP4 Reels:</p>
+        <h3>1. Copy the Reel Link</h3>
+        <p>Open any public Reel on Instagram, tap the <strong>Share (paper plane)</strong> icon, and select <strong>Copy Link</strong>.</p>
+        <h3>2. Paste on InstaFastSave</h3>
+        <p>Go to <a href="/reels-downloader" style="color:#ec4899;">InstaFastSave Reels Downloader</a>, tap <strong>Paste</strong>, and hit <strong>Download HD</strong>.</p>
+        <h3>3. Save Video, Audio MP3, or Thumbnail</h3>
+        <p>Within seconds, you get options to download the <strong>Full HD MP4 video</strong>, save the <strong>HD Cover Thumbnail</strong>, or switch to the <a href="/audio-mp3" style="color:#ec4899;">Audio MP3</a> tab to grab just the trending music.</p>
+        """
+    },
+    "private-instagram-account-viewer-truth": {
+        "title": "Can You View Private Instagram Accounts? The Real Truth (2027) — InstaFastSave",
+        "heading": "Can You View Private Instagram Accounts? The Real Truth",
+        "date": "December 2026",
+        "read_time": "3 min read",
+        "tag": "Privacy & Safety",
+        "summary": "Find out why private Instagram viewer websites are usually scams and how to stay safe while browsing public profiles.",
+        "body": """
+        <p>Many websites claim they can unlock or show photos and Stories from private Instagram accounts. In reality, <strong>no legitimate online tool can bypass Instagram's privacy servers</strong>.</p>
+        <h3>Why Private Account Viewers Don't Work</h3>
+        <p>Instagram restricts private account media at the server level—only approved followers logged into the official app can access those files. Sites promising "private viewers" usually try to steal your login password or force endless fake surveys.</p>
+        <h3>Stay Safe Online</h3>
+        <ul>
+          <li style="margin-left:18px; color:#cbd5e1; margin-bottom:6px;">Never enter your Instagram password on any third-party downloader website.</li>
+          <li style="margin-left:18px; color:#cbd5e1; margin-bottom:6px;">Only use tools like <strong>InstaFastSave</strong> that work 100% without login for public accounts.</li>
+        </ul>
+        """
+    }
+}
+
+@app.route("/about")
+def page_about():
+    about_data = {
+        "title": "About Us — InstaFastSave",
+        "heading": "About InstaFastSave",
+        "updated": "December 2026",
+        "body": """
+        <p><strong>InstaFastSave</strong> is a fast, free, and privacy-first online utility built to help creators, students, and everyday users save publicly available Instagram Reels, Stories, HD Profile Pictures (DP), Audio MP3, Photos, Carousels, and Highlights.</p>
+        <h3>Why We Built InstaFastSave</h3>
+        <p>Most downloader websites are slow, cluttered with popups, or ask for Instagram logins. We built InstaFastSave to be <strong>100% login-free, mobile-friendly, and ultra-fast</strong>—working seamlessly on Android, iPhone, Windows, and macOS.</p>
+        <h3>Our Other Free Platforms</h3>
+        <p>We also build and maintain helpful free web platforms including <a href="https://sarkari-jobs-fast.onrender.com/" target="_blank" style="color:#ec4899;">Sarkari Jobs Fast</a> and <a href="https://growglobalsocial.vercel.app/" target="_blank" style="color:#ec4899;">Grow Global Social</a>.</p>
+        """
+    }
+    return render_template("legal.html", site_url=SITE_URL, legal=about_data, canonical_url=f"{SITE_URL}/about")
+
+@app.route("/blog/<slug>")
+def page_blog_post(slug):
+    post = BLOG_POSTS.get(slug)
+    if not post:
+        return render_seo_page("/")
+    legal_like = {
+        "title": post["title"],
+        "heading": post["heading"],
+        "updated": f'{post["date"]} • {post["read_time"]}',
+        "body": post["body"]
+    }
+    return render_template("legal.html", site_url=SITE_URL, legal=legal_like, canonical_url=f"{SITE_URL}/blog/{slug}")
+
 @app.route("/contact")
 def page_contact():
     return render_template("contact.html", site_url=SITE_URL, canonical_url=f"{SITE_URL}/contact")
@@ -296,6 +382,13 @@ def sitemap():
     <lastmod>{today}</lastmod>
     <changefreq>daily</changefreq>
     <priority>{meta["priority"]}</priority>
+  </url>""")
+    for slug in BLOG_POSTS.keys():
+        urls_xml.append(f"""  <url>
+    <loc>{SITE_URL}/blog/{slug}</loc>
+    <lastmod>{today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
   </url>""")
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls_xml) + "\n</urlset>"
     return Response(xml, mimetype="application/xml")
