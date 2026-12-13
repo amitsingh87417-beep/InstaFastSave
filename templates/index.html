@@ -44,36 +44,6 @@
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "description": "{{ page.description }}"
   }
-
-    // 5. Mobile 3-Dot Menu Drawer
-    const menuBtn = document.getElementById("menuBtn");
-    const mobileDrawer = document.getElementById("mobileDrawer");
-    if (menuBtn && mobileDrawer) {
-      menuBtn.addEventListener("click", () => {
-        mobileDrawer.classList.toggle("open");
-        menuBtn.textContent = mobileDrawer.classList.contains("open") ? "✕" : "⋮";
-      });
-      document.addEventListener("click", (e) => {
-        if (!mobileDrawer.contains(e.target) && !menuBtn.contains(e.target)) {
-          mobileDrawer.classList.remove("open");
-          menuBtn.textContent = "⋮";
-        }
-      });
-    }
-
-    // 6. Download Another / New Link Button
-    const downloadAnotherBtn = document.getElementById("downloadAnotherBtn");
-    if (downloadAnotherBtn) {
-      downloadAnotherBtn.addEventListener("click", () => {
-        urlInput.value = "";
-        pasteBtn.textContent = currentLang === "hi" ? "पेस्ट करें" : "Paste";
-        resultsGrid.innerHTML = "";
-        const rh = document.getElementById("resultsHeader");
-        if (rh) rh.style.display = "none";
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        setTimeout(() => urlInput.focus(), 300);
-      });
-    }
   </script>
 
   <style>
@@ -808,20 +778,21 @@
       .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 18px; }
     }
 
-    /* Mobile Menu Button & Drawer */
+    /* Mobile 3-Dot Menu Button & Drawer */
     .menu-btn {
       display: none;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.1);
       color: #fff;
       border: 1px solid var(--border-strong);
       border-radius: 10px;
       width: 36px;
       height: 36px;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: 900;
       cursor: pointer;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
     .mobile-drawer {
       display: none;
@@ -829,20 +800,28 @@
       top: 61px;
       left: 0;
       right: 0;
-      z-index: 59;
+      z-index: 90;
       background: rgba(7, 10, 20, 0.98);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border-bottom: 1px solid var(--border-strong);
-      padding: 14px 18px 20px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.75);
+      padding: 16px 18px 20px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.85);
     }
     .mobile-drawer.open { display: block; }
+    .drawer-title {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
     .drawer-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .drawer-link {
       display: flex;
@@ -850,18 +829,31 @@
       gap: 8px;
       padding: 10px 12px;
       border-radius: 12px;
-      background: rgba(255,255,255,0.05);
+      background: rgba(255,255,255,0.06);
       border: 1px solid var(--border);
       color: #f8fafc;
       text-decoration: none;
       font-size: 0.85rem;
       font-weight: 700;
     }
-    .drawer-link:hover { background: rgba(236, 72, 153, 0.18); border-color: rgba(236, 72, 153, 0.45); }
+    .drawer-link:hover { background: rgba(236, 72, 153, 0.2); border-color: rgba(236, 72, 153, 0.5); }
+    .drawer-install-btn {
+      display: none;
+      width: 100%;
+      margin-bottom: 12px;
+      background: var(--grad);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
     .drawer-footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
       justify-content: center;
       padding-top: 10px;
       border-top: 1px solid var(--border);
@@ -872,45 +864,46 @@
     /* Animated Progress Bar */
     .progress-wrap {
       display: none;
-      margin-top: 14px;
-      background: rgba(255,255,255,0.07);
+      margin-top: 12px;
+      background: rgba(255,255,255,0.08);
       border-radius: 999px;
-      height: 6px;
+      height: 5px;
       overflow: hidden;
     }
     .progress-bar {
       height: 100%;
-      width: 35%;
+      width: 38%;
       background: var(--grad);
       border-radius: 999px;
-      animation: indeterminate 1.2s infinite ease-in-out;
+      animation: indeterminate 1.1s infinite ease-in-out;
     }
     @keyframes indeterminate {
       0% { transform: translateX(-100%); }
-      100% { transform: translateX(320%); }
+      100% { transform: translateX(300%); }
     }
 
-    /* Compact, Sharp Result Card */
+    /* Instant Compact Result Area (Right Below Download Button) */
     .results-header {
       display: none;
-      margin-top: 20px;
+      margin-top: 14px;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .results-header strong { font-size: 0.95rem; color: #4ade80; }
+    .results-header strong { font-size: 0.92rem; color: #4ade80; }
     .btn-another {
-      background: rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.09);
       color: #fff;
       border: 1px solid var(--border-strong);
       border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 0.78rem;
+      padding: 5px 12px;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
     }
+    .results-grid { margin-top: 12px !important; }
     .media-preview {
-      max-height: 300px;
+      max-height: 260px;
       aspect-ratio: auto !important;
       display: flex;
       align-items: center;
@@ -919,7 +912,7 @@
     }
     .media-preview img,
     .media-preview video {
-      max-height: 300px;
+      max-height: 260px;
       width: 100%;
       object-fit: contain;
     }
@@ -940,8 +933,13 @@
       border: 1px solid var(--border);
       cursor: pointer;
     }
+
     @media (max-width: 720px) {
+      .nav-wrap { padding: 10px 14px; }
+      .brand-name { font-size: 1.12rem; }
+      .install-btn { display: none !important; } /* Shown cleanly inside 3-dot drawer on mobile so header never overflows */
       .menu-btn { display: inline-flex; }
+      .media-preview, .media-preview img, .media-preview video { max-height: 210px; }
     }
   </style>
   {% if ga_id %}
@@ -982,6 +980,7 @@
   </header>
 
   <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <div class="drawer-title">All Instagram Tools</div>
     <div class="drawer-grid">
       <a href="/reels-downloader" class="drawer-link">🎬 Reels HD</a>
       <a href="/story-saver" class="drawer-link">⭕ Story Saver</a>
@@ -992,6 +991,7 @@
       <a href="/carousel-downloader" class="drawer-link">📚 Carousel</a>
       <a href="/highlights-downloader" class="drawer-link">✨ Highlights</a>
     </div>
+    <button type="button" class="drawer-install-btn" id="drawerInstallBtn">📲 Install InstaFastSave App</button>
     <div class="drawer-footer-links">
       <a href="/about">About Us</a>
       <a href="/contact">Contact / Report</a>
@@ -1040,6 +1040,14 @@
           </button>
         </div>
 
+        <div class="progress-wrap" id="progressWrap"><div class="progress-bar"></div></div>
+        <div class="status-box" id="statusBox"></div>
+        <div class="results-header" id="resultsHeader">
+          <strong id="resultsCount">✅ Ready to Download</strong>
+          <button type="button" class="btn-another" id="downloadAnotherBtn">🔄 New Link</button>
+        </div>
+        <div class="results-grid" id="resultsGrid"></div>
+
         <div class="hint-bar">
           <span id="modeHint">Paste any public Instagram link to download in Full HD.</span>
           <span style="display:flex;align-items:center;gap:8px;">
@@ -1064,13 +1072,7 @@
           <div class="history-list" id="historyList"></div>
         </div>
 
-        <div class="progress-wrap" id="progressWrap"><div class="progress-bar"></div></div>
-        <div class="status-box" id="statusBox"></div>
-        <div class="results-header" id="resultsHeader">
-          <strong id="resultsCount">✅ Ready to Download</strong>
-          <button type="button" class="btn-another" id="downloadAnotherBtn">🔄 New Link</button>
-        </div>
-        <div class="results-grid" id="resultsGrid"></div>
+
       </section>
     </div>
 
@@ -1480,7 +1482,6 @@
           resultsGrid.appendChild(card);
         });
 
-        // Attach Copy Link buttons
         resultsGrid.querySelectorAll(".btn-copy-url").forEach(btn => {
           btn.addEventListener("click", async () => {
             try {
@@ -1491,11 +1492,10 @@
           });
         });
 
-        // Smooth Auto-Scroll directly to the result so user doesn't have to scroll down
         setTimeout(() => {
           const target = document.getElementById("resultsHeader") || resultsGrid;
-          target.scrollIntoView({ behavior: "smooth", block: "center" });
-        }, 120);
+          target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }, 80);
       } catch (err) {
         showError("Network error! Please check your connection and try again.");
       } finally {
@@ -1598,6 +1598,53 @@
     if (scrollTopBtn) {
       scrollTopBtn.addEventListener("click", () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    // 5. Mobile 3-Dot Menu Drawer + Drawer Install Button
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    const drawerInstallBtn = document.getElementById("drawerInstallBtn");
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      if (drawerInstallBtn) drawerInstallBtn.style.display = "block";
+    });
+
+    if (drawerInstallBtn) {
+      drawerInstallBtn.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        drawerInstallBtn.style.display = "none";
+        if (installAppBtn) installAppBtn.style.display = "none";
+      });
+    }
+
+    if (menuBtn && mobileDrawer) {
+      menuBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        mobileDrawer.classList.toggle("open");
+        menuBtn.textContent = mobileDrawer.classList.contains("open") ? "✕" : "⋮";
+      });
+      document.addEventListener("click", (e) => {
+        if (!mobileDrawer.contains(e.target) && !menuBtn.contains(e.target)) {
+          mobileDrawer.classList.remove("open");
+          menuBtn.textContent = "⋮";
+        }
+      });
+    }
+
+    // 6. Download Another / New Link Button
+    const downloadAnotherBtn = document.getElementById("downloadAnotherBtn");
+    if (downloadAnotherBtn) {
+      downloadAnotherBtn.addEventListener("click", () => {
+        urlInput.value = "";
+        pasteBtn.textContent = currentLang === "hi" ? "पेस्ट करें" : "Paste";
+        resultsGrid.innerHTML = "";
+        const rh = document.getElementById("resultsHeader");
+        if (rh) rh.style.display = "none";
+        urlInput.focus();
       });
     }
   </script>
