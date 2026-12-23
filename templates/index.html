@@ -1001,6 +1001,36 @@
     .load-more-wrap { display: none; gap: 9px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
     .load-more-btn { padding: 11px 18px; border-radius: 12px; border: none; background: linear-gradient(90deg, #ec4899, #a855f7, #38bdf8); color: #fff; font-size: 0.9rem; font-weight: 800; cursor: pointer; }
     .show-all-btn { padding: 11px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); background: rgba(15,20,36,0.9); color: #f8fafc; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+
+    /* Official Instagram Creator Follow Banner */
+    .ig-follow-drawer {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; margin-bottom: 12px; padding: 10px 14px; border-radius: 12px;
+      background: linear-gradient(135deg, #f97316 0%, #ec4899 50%, #8b5cf6 100%);
+      color: #fff; text-decoration: none; font-size: 0.88rem; font-weight: 800;
+    }
+    .creator-banner {
+      margin: 18px auto 0;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.14), rgba(236, 72, 153, 0.16), rgba(139, 92, 246, 0.16));
+      border: 1px solid rgba(236, 72, 153, 0.42);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .creator-info { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .creator-badge {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, #f97316 0%, #ec4899 50%, #8b5cf6 100%);
+      display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;
+    }
+    .creator-text strong { display: block; font-size: 0.95rem; color: #f8fafc; }
+    .creator-text span { font-size: 0.8rem; color: #cbd5e1; }
+    .creator-btn {
+      padding: 9px 16px; border-radius: 999px;
+      background: linear-gradient(135deg, #f97316 0%, #ec4899 50%, #8b5cf6 100%);
+      color: #fff; text-decoration: none; font-size: 0.86rem; font-weight: 800;
+      white-space: nowrap; box-shadow: 0 6px 18px rgba(236, 72, 153, 0.32);
+    }
   </style>
   {% if ga_id %}
   <!-- Google Analytics (GA4) -->
@@ -1029,6 +1059,7 @@
         <a href="/hd-dp-downloader" class="{{ 'active-link' if current_path == '/hd-dp-downloader' else '' }}">HD DP</a>
         <a href="/audio-mp3" class="{{ 'active-link' if current_path == '/audio-mp3' else '' }}">Audio MP3</a>
         <a href="#faq">FAQ</a>
+        <a href="https://www.instagram.com/{{ ig_handle or 'sumitsingh_2157' }}/" target="_blank" rel="noopener noreferrer" style="color:#ec4899;">@{{ ig_handle or 'sumitsingh_2157' }}</a>
       </nav>
       <div class="header-actions">
         <button type="button" class="lang-btn" id="langToggle" title="Switch Language">हिंदी</button>
@@ -1052,6 +1083,7 @@
       <a href="/highlights-downloader" class="drawer-link">✨ Highlights</a>
     </div>
     <button type="button" class="drawer-install-btn" id="drawerInstallBtn">📲 Install InstaFastSave App</button>
+    <a class="ig-follow-drawer" href="https://www.instagram.com/{{ ig_handle or 'sumitsingh_2157' }}/" target="_blank" rel="noopener noreferrer">📸 Follow @{{ ig_handle or 'sumitsingh_2157' }} on Instagram</a>
     <div class="drawer-footer-links">
       <a href="/about">About Us</a>
       <a href="/contact">Contact / Report</a>
@@ -1149,6 +1181,18 @@
       <div class="stat-box"><strong>All Devices</strong><span>Mobile, PC &amp; Laptop</span></div>
       <div class="stat-box"><strong>100% Free</strong><span>No App Required</span></div>
     </div>
+
+    <!-- Official Instagram Follow Card -->
+    <section class="creator-banner" aria-label="Official Instagram">
+      <div class="creator-info">
+        <div class="creator-badge">📸</div>
+        <div class="creator-text">
+          <strong>Follow @{{ ig_handle or 'sumitsingh_2157' }} on Instagram</strong>
+          <span>Support InstaFastSave &amp; get latest updates, tips &amp; new tools!</span>
+        </div>
+      </div>
+      <a class="creator-btn" href="https://www.instagram.com/{{ ig_handle or 'sumitsingh_2157' }}/" target="_blank" rel="noopener noreferrer">Follow Now ↗</a>
+    </section>
 
     <!-- ADSTERRA MIDDLE / NATIVE BANNER SLOT -->
     <div class="ad-slot" id="ad-middle"></div>
@@ -1360,6 +1404,9 @@
         <a href="https://sarkari-jobs-fast.onrender.com/" target="_blank" rel="noopener noreferrer">Sarkari Jobs Fast ↗</a>
         <a href="https://growglobalsocial.vercel.app/" target="_blank" rel="noopener noreferrer">Grow Global Social ↗</a>
       </div>
+    </div>
+    <div style="margin-bottom:14px;">
+      <a href="https://www.instagram.com/{{ ig_handle or 'sumitsingh_2157' }}/" target="_blank" rel="noopener noreferrer" class="creator-btn" style="display:inline-block; padding:8px 16px; font-size:0.84rem;">📸 Follow @{{ ig_handle or 'sumitsingh_2157' }}</a>
     </div>
     <p><strong>InstaFastSave</strong> &copy; 2027 &bull; Ultra-Fast HD Instagram Downloader</p>
     <p style="margin-top:8px; font-size:0.78rem; opacity:0.7;">
