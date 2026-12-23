@@ -15,6 +15,7 @@ CORS(app)
 
 SITE_URL = os.environ.get("SITE_URL", "https://instafastsave.onrender.com").rstrip("/")
 GA_ID = os.environ.get("GA_MEASUREMENT_ID", "").strip()
+IG_HANDLE = os.environ.get("IG_HANDLE", "sumitsingh_2157").strip().lstrip("@")
 
 RAPIDAPI_HOST = os.environ.get(
     "RAPIDAPI_HOST",
@@ -148,7 +149,7 @@ def render_seo_page(path):
     base = get_base_url()
     meta = SEO_PAGES.get(path, SEO_PAGES["/"])
     canonical = f"{base}{path}" if path != "/" else f"{base}/"
-    return render_template("index.html", site_url=base, page=meta, canonical_url=canonical, current_path=path, ga_id=GA_ID)
+    return render_template("index.html", site_url=base, page=meta, canonical_url=canonical, current_path=path, ga_id=GA_ID, ig_handle=IG_HANDLE)
 
 @app.route("/")
 def home():
