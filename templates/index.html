@@ -964,6 +964,43 @@
       .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 18px; }
       .media-preview img, .media-preview video { max-height: 205px; }
     }
+
+    /* Profile Header Card + Filter Tabs + Show More */
+    .profile-card {
+      display: none;
+      margin-top: 14px;
+      padding: 15px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(15, 20, 36, 0.96), rgba(30, 27, 75, 0.72));
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      text-align: left;
+    }
+    .profile-top { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .profile-avatar-wrap {
+      width: 62px; height: 62px; border-radius: 50%; padding: 3px;
+      background: linear-gradient(135deg, #38bdf8, #a855f7, #ec4899);
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    }
+    .profile-avatar-wrap img, .profile-avatar-fallback {
+      width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+      background: #070a14; display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; font-weight: 900; color: #fff;
+    }
+    .profile-meta { flex: 1; min-width: 0; }
+    .profile-name-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 1rem; font-weight: 800; color: #f8fafc; }
+    .verified-dot { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 50%; background: #38bdf8; color: #05070e; font-size: 0.7rem; font-weight: 900; }
+    .profile-handle { font-size: 0.84rem; color: #38bdf8; font-weight: 700; word-break: break-all; }
+    .profile-stats { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .stat-pill { padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); font-size: 0.76rem; color: #e2e8f0; font-weight: 700; }
+    .profile-bio { margin-top: 9px; font-size: 0.84rem; color: #cbd5e1; line-height: 1.45; word-break: break-word; }
+    .profile-dp-btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 8px 13px; border-radius: 10px; background: linear-gradient(90deg, #ec4899, #a855f7, #38bdf8); color: #fff; text-decoration: none; font-size: 0.82rem; font-weight: 800; }
+    .filter-bar { display: none; flex-wrap: wrap; gap: 7px; margin: 10px 0 4px; }
+    .filter-btn { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.04); color: #cbd5e1; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .filter-btn.active { background: linear-gradient(135deg, #38bdf8, #a855f7, #ec4899); border-color: transparent; color: #fff; }
+    .media-title { font-size: 0.84rem; color: #cbd5e1; margin: 8px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+    .load-more-wrap { display: none; gap: 9px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+    .load-more-btn { padding: 11px 18px; border-radius: 12px; border: none; background: linear-gradient(90deg, #ec4899, #a855f7, #38bdf8); color: #fff; font-size: 0.9rem; font-weight: 800; cursor: pointer; }
+    .show-all-btn { padding: 11px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); background: rgba(15,20,36,0.9); color: #f8fafc; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
   </style>
   {% if ga_id %}
   <!-- Google Analytics (GA4) -->
@@ -1068,11 +1105,17 @@
         <div class="status-box" id="statusBox"></div>
 
         <!-- Auto-Scroll Target Area -->
+        <div class="profile-card" id="profileCard"></div>
         <div class="results-header" id="resultsHeader">
           <strong id="resultsCount">✅ Ready to Download</strong>
           <button type="button" class="btn-another" id="downloadAnotherBtn">🔄 New Link</button>
         </div>
+        <div class="filter-bar" id="filterBar"></div>
         <div class="results-grid" id="resultsGrid"></div>
+        <div class="load-more-wrap" id="loadMoreWrap">
+          <button type="button" class="load-more-btn" id="loadMoreBtn">⬇️ Show More</button>
+          <button type="button" class="show-all-btn" id="showAllBtn">Show All</button>
+        </div>
 
         <div class="hint-bar">
           <span id="modeHint">Paste any public Instagram link to download in Full HD.</span>
@@ -1447,6 +1490,9 @@
       const resultsHeader = document.getElementById("resultsHeader");
       const progressWrap = document.getElementById("progressWrap");
       if (resultsHeader) resultsHeader.style.display = "none";
+      const _pc = document.getElementById("profileCard"); if (_pc) { _pc.style.display = "none"; _pc.innerHTML = ""; }
+      const _fb = document.getElementById("filterBar"); if (_fb) { _fb.style.display = "none"; _fb.innerHTML = ""; }
+      const _lm = document.getElementById("loadMoreWrap"); if (_lm) _lm.style.display = "none";
       if (progressWrap) progressWrap.style.display = "block";
       statusBox.className = "status-box loading";
       statusBox.innerHTML = '<span class="spinner"></span> Fetching HD media from Instagram...';
@@ -1460,7 +1506,8 @@
         });
         const data = await res.json();
 
-        if (!res.ok || !data.success || !data.media || !data.media.length) {
+        const hasProfileAvatar = Boolean(data.profile && data.profile.avatar);
+        if (!res.ok || !data.success || ((!data.media || !data.media.length) && !hasProfileAvatar)) {
           showError(data.error || "Media not found. Make sure the account is Public and the link is valid.");
           return;
         }
@@ -1468,51 +1515,27 @@
         saveHistory(url);
         statusBox.className = "status-box";
         statusBox.innerHTML = "";
+
+        window._ifsAllMedia = Array.isArray(data.media) ? data.media : [];
+        window._ifsFilter = "all";
+        window._ifsVisible = 12;
+
+        renderIfsProfile(data.profile || null);
+
+        const count = window._ifsAllMedia.length;
+        const totalTxt = (data.truncated && data.total_found > count)
+          ? ` (Top ${count} of ${data.total_found})`
+          : "";
         if (resultsHeader) {
           resultsHeader.style.display = "flex";
           const rc = document.getElementById("resultsCount");
-          if (rc) rc.textContent = `✅ ${data.media.length} HD File${data.media.length > 1 ? "s" : ""} Ready`;
+          if (rc) rc.textContent = count > 0
+            ? `✅ ${count} HD File${count > 1 ? "s" : ""} Ready${totalTxt}`
+            : "✅ Public Profile Loaded";
         }
 
-        data.media.forEach((item, idx) => {
-          const card = document.createElement("div");
-          card.className = "media-card";
-          const proxyUrl = `/api/proxy-download?url=${encodeURIComponent(item.url)}&type=${encodeURIComponent(item.type)}`;
-          let previewHtml = "";
-          if (item.type === "photo") {
-            previewHtml = `<img src="${item.url}" alt="Instagram Photo ${idx + 1}" loading="lazy" />`;
-          } else if (item.thumb) {
-            previewHtml = `<img src="${item.thumb}" alt="Instagram Video Preview ${idx + 1}" loading="lazy" />`;
-          } else {
-            previewHtml = `<video src="${item.url}" controls playsinline preload="metadata"></video>`;
-          }
-
-          card.innerHTML = `
-            <div class="media-preview">
-              ${previewHtml}
-              <span class="media-badge">${item.label || "HD Media"}</span>
-            </div>
-            <div class="media-actions">
-              <a class="btn-save" href="${proxyUrl}" download>⬇ Download ${item.type === "audio" ? "MP3" : "HD"}</a>
-              <div class="sub-actions">
-                ${item.thumb ? `<a class="btn-thumb" href="/api/proxy-download?url=${encodeURIComponent(item.thumb)}&type=photo" download>🖼️ Thumb</a>` : ""}
-                <a class="btn-direct" href="${item.url}" target="_blank" rel="noopener noreferrer">Open ↗</a>
-                <button type="button" class="btn-copy-url" data-url="${item.url}">📋 Copy</button>
-              </div>
-            </div>
-          `;
-          resultsGrid.appendChild(card);
-        });
-
-        resultsGrid.querySelectorAll(".btn-copy-url").forEach(btn => {
-          btn.addEventListener("click", async () => {
-            try {
-              await navigator.clipboard.writeText(btn.dataset.url);
-              btn.textContent = "✅ Copied";
-              setTimeout(() => { btn.textContent = "📋 Copy"; }, 1800);
-            } catch {}
-          });
-        });
+        renderIfsFilterBar();
+        renderIfsMediaCards();
 
         // Smooth Auto-Scroll Directly to Result & Download Button
         setTimeout(() => {
@@ -1660,6 +1683,164 @@
         urlInput.focus();
       });
     }
+
+    function ifsEscape(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function ifsSafeUrl(u) {
+      const s = String(u ?? "").trim();
+      return (s.startsWith("http://") || s.startsWith("https://")) ? s : "";
+    }
+
+    function ifsCompactNum(n) {
+      if (typeof n !== "number" || isNaN(n)) return "";
+      if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
+      if (n >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K";
+      return String(n);
+    }
+
+    function renderIfsProfile(profile) {
+      const pc = document.getElementById("profileCard");
+      if (!pc) return;
+      if (!profile) { pc.style.display = "none"; pc.innerHTML = ""; return; }
+      const avatarUrl = ifsSafeUrl(profile.avatar);
+      const displayName = ifsEscape(profile.name || (profile.username ? "@" + profile.username : "Public Profile"));
+      const handleText = profile.username ? "@" + ifsEscape(profile.username) : "";
+      const initial = ifsEscape(((profile.name || profile.username || "I").trim()[0] || "I").toUpperCase());
+      const avatarHtml = avatarUrl
+        ? `<img src="${ifsEscape(avatarUrl)}" alt="${displayName}" loading="lazy" />`
+        : `<div class="profile-avatar-fallback">${initial}</div>`;
+      const verifiedHtml = profile.verified ? `<span class="verified-dot" title="Verified">✓</span>` : "";
+      const stats = [];
+      if (typeof profile.followers === "number") stats.push(`${ifsCompactNum(profile.followers)} Followers`);
+      if (typeof profile.following === "number") stats.push(`${ifsCompactNum(profile.following)} Following`);
+      if (typeof profile.posts_count === "number") stats.push(`${ifsCompactNum(profile.posts_count)} Posts`);
+      const statsHtml = stats.length ? `<div class="profile-stats">${stats.map(s => `<span class="stat-pill">${ifsEscape(s)}</span>`).join("")}</div>` : "";
+      const bioHtml = profile.bio ? `<div class="profile-bio">${ifsEscape(profile.bio)}</div>` : "";
+      const dpBtn = avatarUrl ? `<a class="profile-dp-btn" href="/api/proxy-download?url=${encodeURIComponent(avatarUrl)}&type=photo" download>⬇ Download HD DP</a>` : "";
+      pc.innerHTML = `
+        <div class="profile-top">
+          <div class="profile-avatar-wrap">${avatarHtml}</div>
+          <div class="profile-meta">
+            <div class="profile-name-row"><span>${displayName}</span>${verifiedHtml}</div>
+            ${handleText ? `<div class="profile-handle">${handleText}</div>` : ""}
+            ${statsHtml}
+          </div>
+        </div>
+        ${bioHtml}
+        ${dpBtn}
+      `;
+      pc.style.display = "block";
+    }
+
+    function renderIfsFilterBar() {
+      const fb = document.getElementById("filterBar");
+      const list = window._ifsAllMedia || [];
+      if (!fb) return;
+      const counts = { all: list.length, video: 0, photo: 0, audio: 0 };
+      list.forEach(it => { if (counts[it.type] !== undefined) counts[it.type]++; });
+      const tabs = [{ id: "all", label: `All (${counts.all})` }];
+      if (counts.video > 0) tabs.push({ id: "video", label: `Videos (${counts.video})` });
+      if (counts.photo > 0) tabs.push({ id: "photo", label: `Photos (${counts.photo})` });
+      if (counts.audio > 0) tabs.push({ id: "audio", label: `Audio (${counts.audio})` });
+      if (tabs.length <= 2 && list.length <= 1) { fb.style.display = "none"; return; }
+      fb.innerHTML = "";
+      tabs.forEach(tab => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "filter-btn" + (window._ifsFilter === tab.id ? " active" : "");
+        b.textContent = tab.label;
+        b.addEventListener("click", () => {
+          window._ifsFilter = tab.id;
+          window._ifsVisible = 12;
+          renderIfsFilterBar();
+          renderIfsMediaCards();
+        });
+        fb.appendChild(b);
+      });
+      fb.style.display = "flex";
+    }
+
+    function renderIfsMediaCards() {
+      const list = window._ifsAllMedia || [];
+      const filtered = window._ifsFilter === "all" ? list : list.filter(it => it.type === window._ifsFilter);
+      resultsGrid.innerHTML = "";
+      const slice = filtered.slice(0, window._ifsVisible || 12);
+      slice.forEach((item, idx) => {
+        const itemUrl = ifsSafeUrl(item.url);
+        if (!itemUrl) return;
+        const itemThumb = ifsSafeUrl(item.thumb);
+        const itemType = String(item.type || "video");
+        const itemLabel = ifsEscape(item.label || "HD Media");
+        const itemTitle = item.title ? ifsEscape(item.title) : "";
+        const card = document.createElement("div");
+        card.className = "media-card";
+        const proxyUrl = `/api/proxy-download?url=${encodeURIComponent(itemUrl)}&type=${encodeURIComponent(itemType)}`;
+        let previewHtml = "";
+        if (itemType === "photo") {
+          previewHtml = `<img src="${ifsEscape(itemThumb || itemUrl)}" alt="Instagram Photo ${idx + 1}" loading="lazy" />`;
+        } else if (itemThumb) {
+          previewHtml = `<img src="${ifsEscape(itemThumb)}" alt="Instagram Video Preview ${idx + 1}" loading="lazy" />`;
+        } else {
+          previewHtml = `<video src="${ifsEscape(itemUrl)}" controls playsinline preload="metadata"></video>`;
+        }
+        card.innerHTML = `
+          <div class="media-preview">
+            ${previewHtml}
+            <span class="media-badge">${itemLabel}</span>
+          </div>
+          ${itemTitle ? `<div class="media-title">${itemTitle}</div>` : ""}
+          <div class="media-actions">
+            <a class="btn-save" href="${proxyUrl}" download>⬇ Download ${itemType === "audio" ? "MP3" : "HD"}</a>
+            <div class="sub-actions">
+              ${itemThumb ? `<a class="btn-thumb" href="/api/proxy-download?url=${encodeURIComponent(itemThumb)}&type=photo" download>🖼️ Thumb</a>` : ""}
+              <a class="btn-direct" href="${ifsEscape(itemUrl)}" target="_blank" rel="noopener noreferrer">Open ↗</a>
+              <button type="button" class="btn-copy-url" data-url="${ifsEscape(itemUrl)}">📋 Copy</button>
+            </div>
+          </div>
+        `;
+        resultsGrid.appendChild(card);
+      });
+
+      resultsGrid.querySelectorAll(".btn-copy-url").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(btn.dataset.url);
+            btn.textContent = "✅ Copied";
+            setTimeout(() => { btn.textContent = "📋 Copy"; }, 1800);
+          } catch {}
+        });
+      });
+
+      const lmWrap = document.getElementById("loadMoreWrap");
+      const lmBtn = document.getElementById("loadMoreBtn");
+      const saBtn = document.getElementById("showAllBtn");
+      const remaining = filtered.length - slice.length;
+      if (lmWrap && remaining > 0) {
+        lmBtn.textContent = `⬇️ Show More (${remaining} remaining)`;
+        saBtn.textContent = `Show All (${filtered.length})`;
+        lmWrap.style.display = "flex";
+      } else if (lmWrap) {
+        lmWrap.style.display = "none";
+      }
+    }
+
+    const _lmBtn = document.getElementById("loadMoreBtn");
+    if (_lmBtn) _lmBtn.addEventListener("click", () => { window._ifsVisible = (window._ifsVisible || 12) + 12; renderIfsMediaCards(); });
+    const _saBtn = document.getElementById("showAllBtn");
+    if (_saBtn) _saBtn.addEventListener("click", () => { window._ifsVisible = (window._ifsAllMedia || []).length; renderIfsMediaCards(); });
+    const _daBtn = document.getElementById("downloadAnotherBtn");
+    if (_daBtn) _daBtn.addEventListener("click", () => {
+      const pc = document.getElementById("profileCard"); if (pc) { pc.style.display = "none"; pc.innerHTML = ""; }
+      const fb = document.getElementById("filterBar"); if (fb) { fb.style.display = "none"; fb.innerHTML = ""; }
+      const lm = document.getElementById("loadMoreWrap"); if (lm) lm.style.display = "none";
+    });
   </script>
 </body>
 </html>
