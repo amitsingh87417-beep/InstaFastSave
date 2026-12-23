@@ -1,6 +1,10 @@
 import os
+import re
+import ipaddress
+import socket
 import shutil
 import subprocess
+from urllib.parse import urlparse, urljoin
 import requests
 from datetime import datetime, timezone
 from flask import Flask, render_template, request, jsonify, Response, send_from_directory
@@ -431,37 +435,279 @@ def sitemap():
           + "\n".join(urls_xml) + "\n</urlset>"
     return Response(xml, mimetype="application/xml")
 
-def extract_media_items(data, mode="Reels"):
-    items = []
+MAX_MEDIA_ITEMS = 60
 
-    def add_item(url, thumb="", mtype="video", label=""):
-        if not url or not isinstance(url, str) or not url.startswith("http"):
+def is_safe_public_url(target_url):
+    """Validates that URL uses http/https and resolves only to public IPs."""
+    try:
+        parsed = urlparse(target_url)
+        if parsed.scheme not in ("http", "https") or not parsed.hostname:
+            return False
+        host = parsed.hostname.strip().lower()
+        if host in ("localhost", "localhost.localdomain") or host.endswith(".local"):
+            return False
+        infos = socket.getaddrinfo(host, parsed.port or (443 if parsed.scheme == "https" else 80), proto=socket.IPPROTO_TCP)
+        if not infos:
+            return False
+        for info in infos:
+            ip_obj = ipaddress.ip_address(info[4][0])
+            if (
+                ip_obj.is_private
+                or ip_obj.is_loopback
+                or ip_obj.is_link_local
+                or ip_obj.is_multicast
+                or ip_obj.is_reserved
+                or ip_obj.is_unspecified
+            ):
+                return False
+        return True
+    except Exception:
+        return False
+
+def _safe_http_str(val):
+    return val.strip() if (isinstance(val, str) and val.strip().startswith(("http://", "https://"))) else ""
+
+def _safe_int(val):
+    if isinstance(val, bool):
+        return None
+    if isinstance(val, int) and val >= 0:
+        return val
+    if isinstance(val, dict) and isinstance(val.get("count"), int):
+        return val["count"]
+    if isinstance(val, str):
+        digits = val.strip().replace(",", "")
+        if digits.isdigit():
+            return int(digits)
+    return None
+
+def extract_profile_info(data, fallback_username=""):
+    """Extracts public Instagram profile metadata (name, @username, avatar, bio, counts)."""
+    info = {
+        "username": "",
+        "name": "",
+        "avatar": "",
+        "bio": "",
+        "followers": None,
+        "following": None,
+        "posts_count": None,
+        "verified": False
+    }
+    PROFILE_CONTAINERS = ("profile", "user", "author", "owner", "creator", "account", "metadata", "data", "result")
+
+    def inspect_dict(obj, in_profile_node=False, depth=0):
+        if not isinstance(obj, dict) or depth > 5:
             return
+        if not info["username"]:
+            for k in ("username", "handle", "unique_id"):
+                v = obj.get(k)
+                if isinstance(v, str) and v.strip() and len(v.strip()) <= 60:
+                    info["username"] = v.strip().lstrip("@")
+                    break
+        if not info["name"]:
+            name_keys = ("full_name", "display_name", "displayName", "nickname", "author_name", "author")
+            if in_profile_node:
+                name_keys = name_keys + ("name", "title")
+            for k in name_keys:
+                v = obj.get(k)
+                if isinstance(v, str) and v.strip() and not v.strip().startswith("http"):
+                    info["name"] = v.strip()[:80]
+                    break
+        if not info["avatar"]:
+            for k in ("profile_pic_url_hd", "profile_pic_url", "avatar_url", "avatar", "pfp", "profile_image_url"):
+                u = _safe_http_str(obj.get(k))
+                if u:
+                    info["avatar"] = u
+                    break
+            if not info["avatar"] and in_profile_node:
+                for k in ("picture", "photo", "image", "thumbnail"):
+                    u = _safe_http_str(obj.get(k))
+                    if u:
+                        info["avatar"] = u
+                        break
+        if not info["bio"]:
+            bio_keys = ("biography", "bio")
+            if in_profile_node:
+                bio_keys = bio_keys + ("description", "about")
+            for k in bio_keys:
+                v = obj.get(k)
+                if isinstance(v, str) and v.strip():
+                    info["bio"] = v.strip()[:220]
+                    break
+        if info["followers"] is None:
+            for k in ("follower_count", "followers_count", "followers", "edge_followed_by"):
+                n = _safe_int(obj.get(k))
+                if n is not None:
+                    info["followers"] = n
+                    break
+        if info["following"] is None:
+            for k in ("following_count", "following", "edge_follow"):
+                n = _safe_int(obj.get(k))
+                if n is not None:
+                    info["following"] = n
+                    break
+        if info["posts_count"] is None:
+            for k in ("media_count", "post_count", "posts_count", "edge_owner_to_timeline_media"):
+                n = _safe_int(obj.get(k))
+                if n is not None:
+                    info["posts_count"] = n
+                    break
+        if not info["verified"]:
+            if obj.get("is_verified") is True or obj.get("verified") is True:
+                info["verified"] = True
+        for k in PROFILE_CONTAINERS:
+            sub = obj.get(k)
+            if isinstance(sub, dict):
+                inspect_dict(sub, in_profile_node=(k in ("profile", "user", "author", "owner", "creator", "account")), depth=depth + 1)
+
+    if isinstance(data, dict):
+        inspect_dict(data, in_profile_node=False, depth=0)
+
+    if not info["username"] and fallback_username:
+        info["username"] = fallback_username.lstrip("@")
+
+    has_real_profile = any([
+        info["avatar"],
+        info["bio"],
+        info["followers"] is not None,
+        info["posts_count"] is not None,
+        (info["name"] and info["username"]),
+        bool(fallback_username and info["username"])
+    ])
+    return info if has_real_profile else None
+
+def extract_media_items(data, mode="Reels", max_items=MAX_MEDIA_ITEMS):
+    items = []
+    top_thumb = ""
+    top_title = ""
+
+    if isinstance(data, dict):
+        top_thumb = (
+            _safe_http_str(data.get("thumbnail"))
+            or _safe_http_str(data.get("thumbnail_url"))
+            or _safe_http_str(data.get("thumb"))
+            or _safe_http_str(data.get("cover"))
+        )
+        for tk in ("title", "caption", "description"):
+            tv = data.get(tk)
+            if isinstance(tv, str) and tv.strip():
+                top_title = tv.strip()
+                break
+
+    CONTAINER_KEYS = (
+        "media", "medias", "data", "result", "results", "items",
+        "stories", "story", "highlights", "reels", "posts", "post",
+        "carousel_media", "videos", "photos", "images", "timeline",
+        "edges", "node", "children", "feed", "list", "entries", "contents"
+    )
+    STRING_MEDIA_KEYS = {
+        "photos": "photo",
+        "images": "photo",
+        "videos": "video",
+        "stories": "video",
+    }
+
+    def add_item(url, thumb="", mtype="video", label="", title=""):
+        clean_url = _safe_http_str(url)
+        if not clean_url:
+            return
+        low = clean_url.lower()
+        if any(skip in low for skip in ("rapidapi.com", "schema.org", "w3.org")):
+            return
+        final_thumb = _safe_http_str(thumb) or top_thumb
+        final_title = (title.strip() if isinstance(title, str) and title.strip() else top_title)[:120]
+
         if mode == "Audio":
             mtype = "audio"
             label = "Reels Audio (MP3)"
         elif not label:
-            label = "HD Photo" if mtype == "photo" else "HD Video"
-        items.append({"url": url, "thumb": thumb, "type": mtype, "label": label})
+            label = "HD Photo" if mtype == "photo" else ("Audio MP3" if mtype == "audio" else "HD Video")
 
-    def parse(obj):
+        items.append({
+            "url": clean_url,
+            "thumb": final_thumb,
+            "type": mtype,
+            "label": str(label)[:32],
+            "title": final_title
+        })
+
+    visited = set()
+
+    def parse(obj, cur_thumb="", cur_title="", depth=0):
+        if depth > 12 or obj is None:
+            return
+        obj_id = id(obj)
+        if isinstance(obj, (dict, list)):
+            if obj_id in visited:
+                return
+            visited.add(obj_id)
+
         if isinstance(obj, list):
             for el in obj:
-                parse(el)
-        elif isinstance(obj, dict):
-            dl_url = obj.get("url") or obj.get("download_url") or obj.get("video_url") or obj.get("image_url")
-            thumb = obj.get("thumbnail") or obj.get("thumb") or obj.get("cover") or ""
-            raw_type = str(obj.get("type", "")).lower()
+                parse(el, cur_thumb=cur_thumb, cur_title=cur_title, depth=depth + 1)
+            return
 
-            if isinstance(dl_url, str) and dl_url.startswith("http"):
-                is_photo = "image" in raw_type or "photo" in raw_type or ".jpg" in dl_url or ".webp" in dl_url
-                add_item(dl_url, thumb if isinstance(thumb, str) else "", "photo" if is_photo else "video")
+        if not isinstance(obj, dict):
+            return
 
-            for key in ("media", "data", "result", "results", "items", "medias"):
-                if key in obj and isinstance(obj[key], (list, dict)):
-                    parse(obj[key])
+        local_thumb = (
+            _safe_http_str(obj.get("thumbnail"))
+            or _safe_http_str(obj.get("thumbnail_url"))
+            or _safe_http_str(obj.get("thumb"))
+            or _safe_http_str(obj.get("cover"))
+            or _safe_http_str(obj.get("display_url"))
+            or cur_thumb
+        )
+        local_title = cur_title
+        for tk in ("title", "caption", "description", "text"):
+            tv = obj.get(tk)
+            if isinstance(tv, str) and tv.strip() and not tv.strip().startswith("http"):
+                local_title = tv.strip()
+                break
+            elif isinstance(tv, dict) and isinstance(tv.get("text"), str) and tv["text"].strip():
+                local_title = tv["text"].strip()
+                break
 
-    parse(data)
+        dl_url = (
+            obj.get("url")
+            or obj.get("download_url")
+            or obj.get("video_url")
+            or obj.get("image_url")
+            or obj.get("hd_url")
+            or obj.get("link")
+        )
+        raw_type = str(obj.get("type") or obj.get("media_type") or "").lower()
+
+        if isinstance(dl_url, str) and dl_url.strip().startswith(("http://", "https://")):
+            low_u = dl_url.lower()
+            is_profile_html = "instagram.com/" in low_u and not any(
+                x in low_u for x in (".mp4", ".mp3", ".m4a", ".jpg", ".jpeg", ".png", ".webp", "cdn", "scontent")
+            )
+            if not is_profile_html:
+                if "audio" in raw_type or ".mp3" in low_u or ".m4a" in low_u:
+                    mtype = "audio"
+                elif "image" in raw_type or "photo" in raw_type or any(x in low_u for x in (".jpg", ".jpeg", ".png", ".webp")):
+                    mtype = "photo"
+                else:
+                    mtype = "video"
+                add_item(dl_url, local_thumb, mtype, title=local_title)
+
+        for key in CONTAINER_KEYS:
+            if key not in obj:
+                continue
+            val = obj[key]
+            if isinstance(val, dict):
+                parse(val, cur_thumb=local_thumb, cur_title=local_title, depth=depth + 1)
+            elif isinstance(val, list):
+                if key in STRING_MEDIA_KEYS:
+                    for el in val:
+                        if isinstance(el, str) and el.startswith(("http://", "https://")):
+                            add_item(el, local_thumb, STRING_MEDIA_KEYS[key], title=local_title)
+                        elif isinstance(el, dict):
+                            parse(el, cur_thumb=local_thumb, cur_title=local_title, depth=depth + 1)
+                else:
+                    parse(val, cur_thumb=local_thumb, cur_title=local_title, depth=depth + 1)
+
+    parse(data, cur_thumb=top_thumb, cur_title=top_title, depth=0)
 
     unique = []
     seen = set()
@@ -469,7 +715,8 @@ def extract_media_items(data, mode="Reels"):
         if it["url"] not in seen:
             seen.add(it["url"])
             unique.append(it)
-    return unique
+    total_found = len(unique)
+    return unique[:max_items], total_found
 
 @app.route("/api/download", methods=["POST"])
 def fetch_instagram_media():
@@ -484,8 +731,11 @@ def fetch_instagram_media():
     if not api_keys:
         return jsonify({"success": False, "error": "Server mein koi bhi RAPIDAPI_KEY set nahi hai."}), 500
 
-    if not user_input.startswith("http"):
-        clean_user = user_input.lstrip("@").strip("/")
+    clean_user = ""
+    if not user_input.startswith(("http://", "https://")):
+        clean_user = re.sub(r"[^a-zA-Z0-9._]", "", user_input.lstrip("@").strip("/"))
+        if not clean_user:
+            return jsonify({"success": False, "error": "Valid Instagram link ya public @username enter karein."}), 400
         if mode == "Story":
             user_input = f"https://www.instagram.com/stories/{clean_user}/"
         else:
@@ -510,10 +760,18 @@ def fetch_instagram_media():
                 continue
 
             res_json = res.json()
-            media_list = extract_media_items(res_json, mode=mode)
+            media_list, total_found = extract_media_items(res_json, mode=mode)
+            profile = extract_profile_info(res_json, fallback_username=clean_user)
 
-            if media_list:
-                return jsonify({"success": True, "media": media_list})
+            if media_list or (profile and profile.get("avatar")):
+                return jsonify({
+                    "success": True,
+                    "profile": profile,
+                    "count": len(media_list),
+                    "total_found": total_found,
+                    "truncated": total_found > len(media_list),
+                    "media": media_list
+                })
 
         except Exception as e:
             last_error = f"Server error: {str(e)}"
@@ -523,11 +781,11 @@ def fetch_instagram_media():
 
 @app.route("/api/proxy-download")
 def proxy_download():
-    file_url = request.args.get("url")
-    media_type = request.args.get("type", "video")
+    file_url = (request.args.get("url") or "").strip()
+    media_type = (request.args.get("type") or "video").strip().lower()
 
-    if not file_url:
-        return "Missing URL", 400
+    if not file_url or not is_safe_public_url(file_url):
+        return "Invalid or blocked URL", 400
 
     try:
         if media_type == "audio" and shutil.which("ffmpeg"):
@@ -539,14 +797,31 @@ def proxy_download():
                 headers={"Content-Disposition": "attachment; filename=InstaFastSave_Audio.mp3"}
             )
 
-        r = requests.get(file_url, stream=True, timeout=30)
+        current_url = file_url
+        r = None
+        for _ in range(4):
+            if not is_safe_public_url(current_url):
+                return "Blocked redirect URL", 403
+            r = requests.get(current_url, stream=True, timeout=30, allow_redirects=False)
+            if r.status_code in (301, 302, 303, 307, 308):
+                loc = r.headers.get("Location", "").strip()
+                r.close()
+                if not loc:
+                    return "Invalid redirect", 502
+                current_url = urljoin(current_url, loc)
+                continue
+            break
+
+        if r is None or r.status_code >= 400:
+            return "Download failed. Direct link try karein.", 502
+
         ext = "jpg" if media_type == "photo" else ("mp3" if media_type == "audio" else "mp4")
         content_type = "audio/mpeg" if media_type == "audio" else r.headers.get("Content-Type", "application/octet-stream")
         headers = {
             "Content-Disposition": f"attachment; filename=InstaFastSave_Download.{ext}",
             "Content-Type": content_type
         }
-        return Response(r.iter_content(chunk_size=8192), headers=headers)
+        return Response(r.iter_content(chunk_size=16384), headers=headers)
     except Exception:
         return "Download failed. Direct link try karein.", 500
 
